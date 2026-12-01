@@ -53,6 +53,11 @@ export const labels = {
     en: 'Innovation Hackathon · Lactalis Puleva - UGR Chair',
     year: '2026',
   },
+  'business-opportunity-day-lactalis-puleva-ugr-2026.pdf': {
+    es: 'Business Opportunity Day · Cátedra Lactalis Puleva - UGR',
+    en: 'Business Opportunity Day · Lactalis Puleva - UGR Chair',
+    year: '2026',
+  },
   'erasmus-practicas-irlanda-2026.pdf': {
     es: 'Estancia Práctica Erasmus+ · Golden Moments (Cork, Irlanda)',
     en: 'Erasmus+ Traineeship · Golden Moments (Cork, Ireland)',
