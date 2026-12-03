@@ -6,6 +6,7 @@ Telegram bot to log entries and pull reports from your phone.</p>
 <p dir="auto"><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/14d0fe8abf719c5fe48c9fe679c3034e7b81a42e9dcfb25456f3ffdc14732482/68747470733a2f2f696d672e736869656c64732e696f2f62616467652f707974686f6e2d332e31322d626c7565"><img loading="lazy" decoding="async" src="https://camo.githubusercontent.com/14d0fe8abf719c5fe48c9fe679c3034e7b81a42e9dcfb25456f3ffdc14732482/68747470733a2f2f696d672e736869656c64732e696f2f62616467652f707974686f6e2d332e31322d626c7565" alt="Python" data-canonical-src="https://img.shields.io/badge/python-3.12-blue" style="max-width: 100%;"></a><br>
 <a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/55523ac7e913fba6af9c81aa85ca62f6c8dfba28ff9f7eef71c1e9952f55709e/68747470733a2f2f696d672e736869656c64732e696f2f62616467652f466173744150492d302e3133372d303039363838"><img loading="lazy" decoding="async" src="https://camo.githubusercontent.com/55523ac7e913fba6af9c81aa85ca62f6c8dfba28ff9f7eef71c1e9952f55709e/68747470733a2f2f696d672e736869656c64732e696f2f62616467652f466173744150492d302e3133372d303039363838" alt="FastAPI" data-canonical-src="https://img.shields.io/badge/FastAPI-0.137-009688" style="max-width: 100%;"></a><br>
 <a target="_blank" rel="noopener noreferrer" href="https://github.com/Ismael-Sallami/personal-finance-manager/actions/workflows/ci.yml/badge.svg"><img loading="lazy" decoding="async" src="https://github.com/Ismael-Sallami/personal-finance-manager/actions/workflows/ci.yml/badge.svg" alt="Tests" style="max-width: 100%;"></a><br>
+<a target="_blank" rel="noopener noreferrer" href="https://ismael-sallami.github.io/personal-finance-manager/" rel="nofollow"><img loading="lazy" decoding="async" src="https://camo.githubusercontent.com/dc62faae38000e0d6781fe940cfde1fec29f8f14096817d82fc072eed0e0252a/68747470733a2f2f696d672e736869656c64732e696f2f62616467652f646f63732d4d6b446f63732532304d6174657269616c2d306439343838" alt="Documentation" data-canonical-src="https://img.shields.io/badge/docs-MkDocs%20Material-0d9488" style="max-width: 100%;"></a><br>
 <a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/983d4359659e5a2c96c77d98d5ef94b6b62d718a4a78082edf59726cc3a1903f/68747470733a2f2f696d672e736869656c64732e696f2f62616467652f6c6963656e73652d4d49542d677265656e"><img loading="lazy" decoding="async" src="https://camo.githubusercontent.com/983d4359659e5a2c96c77d98d5ef94b6b62d718a4a78082edf59726cc3a1903f/68747470733a2f2f696d672e736869656c64732e696f2f62616467652f6c6963656e73652d4d49542d677265656e" alt="License" data-canonical-src="https://img.shields.io/badge/license-MIT-green" style="max-width: 100%;"></a></p>
 <hr>
 <h2 dir="auto" id="project-status">Project status</h2>
@@ -92,16 +93,20 @@ month or replace it.</li>
 </ul>
 <p dir="auto"><strong>Investments</strong></p>
 <ul dir="auto">
-<li>Import statements from <strong>MyInvestor</strong> (CSV), <strong>Trade Republic</strong> (PDF) and<br>
+<li>Import statements from <strong>MyInvestor</strong> (CSV), <strong>Trade Republic</strong> (PDF &amp; transactions CSV) and<br>
 <strong>Kraken</strong> (CSV). Each parser returns the same shape, so the rest of the app<br>
 does not care where the data came from.</li>
+<li>Upload Trade Republic (net-worth PDF, transactions CSV) or MyInvestor (orders,<br>
+movements CSV) statements directly to the Telegram bot to track holdings,<br>
+average cost basis, dividends, interest, fees, taxes, and realised gains<br>
+(<code class="notranslate">/portfolio</code>, <code class="notranslate">/returns</code>, <code class="notranslate">/adjust</code>, <code class="notranslate">/split</code>).</li>
 <li>Add positions by hand for anything not covered by a parser.</li>
-<li>Automatic revaluation for listed products: give a position a Yahoo symbol, or<br>
-let it resolve from the ISIN, and prices refresh on a schedule. Funds stay<br>
-manual on purpose.</li>
-<li>Contributions (DCA): one-off or monthly, tracked as accumulated cost, so<br>
-profit is always value minus what you actually put in. Money is <code class="notranslate">Decimal</code><br>
-everywhere, never <code class="notranslate">float</code>.</li>
+<li>Automatic revaluation in EUR (converting USD/GBP/GBp, including previous close<br>
+for daily change): give a position a Yahoo symbol, or let it resolve from the<br>
+ISIN and cache on the position, and prices refresh on a schedule.</li>
+<li>Contributions (DCA) and bank-sync contribution splitting: one-off, monthly, or<br>
+automatic splitting/pending assignment when bank transfers arrive at an<br>
+investment platform. Money is <code class="notranslate">Decimal</code> everywhere, never <code class="notranslate">float</code>.</li>
 </ul>
 <p dir="auto"><strong>Net worth</strong></p>
 <ul dir="auto">
@@ -444,6 +449,22 @@ database recreate the user with <code class="notranslate">python -m scripts.seed
 <td>Income, expenses and net, any range</td>
 </tr>
 <tr>
+<td><code class="notranslate">/portfolio</code></td>
+<td>Market-valued holdings, return %, today's change, and chart</td>
+</tr>
+<tr>
+<td><code class="notranslate">/returns</code></td>
+<td>Dividends, interest, and realised gains by year</td>
+</tr>
+<tr>
+<td><code class="notranslate">/split &lt;platform&gt; &lt;asset amt&gt;...</code></td>
+<td>Split bank contributions automatically across holdings</td>
+</tr>
+<tr>
+<td><code class="notranslate">/adjust &lt;platform&gt; &lt;asset&gt; &lt;val&gt; [gain]</code></td>
+<td>Adjust a holding from current value and optional gain (€ or %)</td>
+</tr>
+<tr>
 <td><code class="notranslate">/networth</code></td>
 <td>Investments and accounts</td>
 </tr>
@@ -543,7 +564,7 @@ crept to the top of a module: move it inside the function that uses it.</p>
     parsers/    myinvestor, traderepublic, kraken, dispatch
     reports/    excel.py  pdf.py  charts.py  generate.py
     aggregation.py  pnl.py  prices.py  symbol_lookup.py  contributions.py
-    backup.py   bot.py     expenses_parse.py
+    backup.py   bot.py     bot_portfolio.py  extractos.py  expenses_parse.py
     bank_sync.py  enablebanking.py  insights.py  bot_banks.py
   templates/    static/
 migrations/     Alembic
