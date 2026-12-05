@@ -60,12 +60,14 @@ tools/   the check the CI runs
 <li>The notebooks were written for Google Colab and run there without installing anything.</li>
 </ul>
 <h2 dir="auto" id="build-and-run">Build and run</h2>
-<div class="highlight highlight-source-shell" dir="auto"><pre class="notranslate">jupyter lab src/practice-1-supervised-learning.ipynb</pre></div>
+<pre lang="bash" class="notranslate"><code class="notranslate">jupyter lab src/practice-1-supervised-learning.ipynb
+</code></pre>
 <p dir="auto">Or open any of them in Colab. The datasets come from the libraries themselves —<br>
 <code class="notranslate">keras.datasets.imdb</code>, <code class="notranslate">keras.datasets.mnist</code>— or are downloaded by the notebook, so there<br>
 is no data directory to prepare.</p>
 <p dir="auto">What runs without the datasets is the check:</p>
-<div class="highlight highlight-source-shell" dir="auto"><pre class="notranslate">python3 tools/check-notebooks.py</pre></div>
+<pre lang="bash" class="notranslate"><code class="notranslate">python3 tools/check-notebooks.py
+</code></pre>
 <h2 dir="auto" id="results">Results</h2>
 <p dir="auto">The CI output on every push:</p>
 <pre class="notranslate"><code class="notranslate">ok    src/practice-1-supervised-learning.ipynb: 80 cells, 17 of them code
