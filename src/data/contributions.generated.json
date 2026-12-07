@@ -21,6 +21,13 @@
     "commits": 2
   },
   {
+    "owner": "SokraKids",
+    "repo": "sokrakids-landing",
+    "lang": "TypeScript",
+    "prs": 1,
+    "commits": 3
+  },
+  {
     "owner": "cBioPortal",
     "repo": "cbioportal-frontend",
     "lang": "TypeScript",
