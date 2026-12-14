@@ -131,9 +131,9 @@ filtered to my commits. The numbers come from the API, refreshed weekly.
 | Project | Upstream | Language | Merged PRs | My commits |
 | --- | --- | --- | ---: | ---: |
 | [mifos-gazelle](https://github.com/openMF/mifos-gazelle/pulls?q=is%3Apr+author%3AIsmael-Sallami) | openMF | Shell | 21 | 46 |
+| [sokrakids-landing](https://github.com/SokraKids/sokrakids-landing/pulls?q=is%3Apr+author%3AIsmael-Sallami) | SokraKids | TypeScript | 5 | 11 |
 | [mifos-x-reporting-plugin-birt](https://github.com/openMF/mifos-x-reporting-plugin-birt/pulls?q=is%3Apr+author%3AIsmael-Sallami) | openMF | Java | 2 | 5 |
 | [mifos-reporting-plugin](https://github.com/openMF/mifos-reporting-plugin/pulls?q=is%3Apr+author%3AIsmael-Sallami) | openMF | Java | 2 | 2 |
-| [sokrakids-landing](https://github.com/SokraKids/sokrakids-landing/pulls?q=is%3Apr+author%3AIsmael-Sallami) | SokraKids | TypeScript | 1 | 3 |
 | [cbioportal-frontend](https://github.com/cBioPortal/cbioportal-frontend/pulls?q=is%3Apr+author%3AIsmael-Sallami) | cBioPortal | TypeScript | 1 | 1 |
 
 ## Skills
