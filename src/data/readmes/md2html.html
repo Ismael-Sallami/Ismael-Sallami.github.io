@@ -127,17 +127,19 @@ generated from them, so a theme cannot be right in one place and stale in the ot
 the same code as before; it just no longer needs a screen to run.</li>
 <li><strong>Limitations:</strong>
 <ul dir="auto">
-<li><strong>Tables and code blocks do not survive.</strong> Options are joined into a single line<br>
-before Markdown runs, and both need lines of their own. A table comes out as pipes and a<br>
-fenced block as inline <code class="notranslate">&lt;code&gt;</code>. Pasting them as an image is the way round it, and the<br>
-tests assert this too.</li>
-<li>There is no command line: converting without the window means importing <code class="notranslate">core</code>.</li>
-<li>The window, the theme names and the generated quizzes are in Spanish. They are what the<br>
-reader sees, and the quizzes are for Spanish subjects.</li>
-<li>The tests cover the conversion, not the interface. Testing tkinter needs a display, and<br>
-the window is a form over one function.</li>
-</ul>
-</li>
-</ul>
-<h2 dir="auto" id="author-and-licence">Author and licence</h2>
-<p dir="auto">Ismael Sallami Moreno. Released under the MIT licence (see <code class="notranslate">LICENSE</code>).</p>
+<li><strong>Tables and code blocks work in the statement, not in the options.</strong> The statement keeps<br>
+its own lines, so a fenced block (```) or a table under the question renders as a real<br>
+<code class="notranslate">&lt;pre&gt;</code> or ``. Options are joined into a single line before Markdown runs, so there<br>
+a table comes out as pipes; paste it as an image instead. The tests assert both.</li><li><strong>Formulas are protected.</strong> <code class="notranslate">$...$</code> and <code class="notranslate">$$...$$</code> are taken out before Markdown and put<br>
+back untouched, so subscripts like <code class="notranslate">G_{k+1}</code> and backslashes reach MathJax intact.</li><li>There is no command line: converting without the window means importing <code class="notranslate">core</code>.</li><li>The window, the theme names and the generated quizzes are in Spanish. They are what the<br>
+reader sees, and the quizzes are for Spanish subjects.</li><li>The tests cover the conversion, not the interface. Testing tkinter needs a display, and<br>
+the window is a form over one function.</li><h2 dir="auto" id="author-and-licence">Author and licence</h2><p dir="auto">Ismael Sallami Moreno. Released under the MIT licence (see <code class="notranslate">LICENSE</code>).</p><markdown-accessiblity-table><table role="table">
+
+
+
+
+
+
+
+
+</table></markdown-accessiblity-table></ul></li></ul>
