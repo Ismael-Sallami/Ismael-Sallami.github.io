@@ -68,6 +68,16 @@ export const labels = {
     en: 'Introduction to AI Development · BIG school',
     year: '2025',
   },
+  'trinity-ise-digital-c1-2026.pdf': {
+    es: 'Trinity ISE Digital · Nivel C1 de Inglés (ISE III)',
+    en: 'Trinity ISE Digital · CEFR Level C1 (ISE III)',
+    year: '2026',
+  },
+  'cambridge-english-b1-2025.pdf': {
+    es: 'Cambridge English · Nivel B1 de Inglés',
+    en: 'Cambridge English · CEFR Level B1',
+    year: '2025',
+  },
 }
 
 // The order the site shows them in. Anything not listed goes after, alphabetically.
