@@ -332,7 +332,7 @@
       "ugr"
     ],
     "homepage": null,
-    "pushedAt": "2026-09-11",
+    "pushedAt": "2026-12-24",
     "hasReadme": true
   },
   {
@@ -381,11 +381,14 @@
     "fullName": "Ismael-Sallami/Ismael-Sallami.github.io",
     "name": "Ismael-Sallami.github.io",
     "headline": "Ismael Sallami Moreno · personal site",
-    "description": "In this repository you can see different projects like personal web designed by Ismael Sallami.",
+    "description": "My portfolio: projects, open source work and contact",
     "language": "HTML",
-    "topics": [],
-    "homepage": null,
-    "pushedAt": "2026-12-22",
+    "topics": [
+      "personal-website",
+      "portfolio"
+    ],
+    "homepage": "https://ismael-sallami.github.io",
+    "pushedAt": "2026-12-23",
     "hasReadme": true
   },
   {
@@ -469,7 +472,7 @@
       "ugr"
     ],
     "homepage": null,
-    "pushedAt": "2026-09-11",
+    "pushedAt": "2026-12-24",
     "hasReadme": true
   },
   {
@@ -491,10 +494,14 @@
     "fullName": "Ismael-Sallami/murmur",
     "name": "murmur",
     "headline": "🎙️ Murmur",
-    "description": null,
+    "description": "Records lectures, transcribes them with Whisper and turns them into notes for Notion, Obsidian or LaTeX",
     "language": "Python",
     "topics": [
-      "portfolio"
+      "fastapi",
+      "mcp",
+      "portfolio",
+      "transcription",
+      "whisper"
     ],
     "homepage": null,
     "pushedAt": "2026-09-28",
@@ -552,7 +559,7 @@
       "ugr"
     ],
     "homepage": null,
-    "pushedAt": "2026-09-11",
+    "pushedAt": "2026-12-24",
     "hasReadme": true
   },
   {
@@ -645,13 +652,17 @@
     "fullName": "Ismael-Sallami/pod-vanguard",
     "name": "pod-vanguard",
     "headline": "PodVanguard",
-    "description": "Centro de Mando Web de Alto Rendimiento para Contenedores & Pods en Linux",
+    "description": "Web panel to monitor and manage Docker containers and Kubernetes pods on Linux",
     "language": "JavaScript",
     "topics": [
-      "portfolio"
+      "containers",
+      "docker",
+      "kubernetes",
+      "portfolio",
+      "rust"
     ],
     "homepage": null,
-    "pushedAt": "2026-10-05",
+    "pushedAt": "2026-12-24",
     "hasReadme": true
   },
   {
