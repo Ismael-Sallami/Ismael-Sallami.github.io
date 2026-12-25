@@ -64,13 +64,15 @@ credentials are present. Bank mode setup is in<br>
 off" while it is not configured.</p>
 <hr>
 <h2 dir="auto" id="demo">Demo</h2>
-<p dir="auto">Bank mode in the Telegram bot.</p>
+<p dir="auto">The Telegram bot in bank mode, and the website.</p>
 <p dir="auto"><strong><code class="notranslate">/pace</code>: where the month is heading</strong></p>
 <p dir="auto"><a target="_blank" rel="noopener noreferrer" href="https://github.com/Ismael-Sallami/personal-finance-manager/blob/main/docs/media/bot-pace.gif"><img loading="lazy" decoding="async" src="https://raw.githubusercontent.com/Ismael-Sallami/personal-finance-manager/main/docs/media/bot-pace.gif" alt="/pace" data-animated-image="" style="max-width: 100%;"></a></p>
 <p dir="auto"><strong><code class="notranslate">/pending</code>: categorise a new merchant once, the app remembers</strong></p>
 <p dir="auto"><a target="_blank" rel="noopener noreferrer" href="https://github.com/Ismael-Sallami/personal-finance-manager/blob/main/docs/media/bot-pending.gif"><img loading="lazy" decoding="async" src="https://raw.githubusercontent.com/Ismael-Sallami/personal-finance-manager/main/docs/media/bot-pending.gif" alt="/pending" data-animated-image="" style="max-width: 100%;"></a></p>
 <p dir="auto"><strong>Automatic month-end close with a chart</strong></p>
 <p dir="auto"><a target="_blank" rel="noopener noreferrer" href="https://github.com/Ismael-Sallami/personal-finance-manager/blob/main/docs/media/bot-month-close.gif"><img loading="lazy" decoding="async" src="https://raw.githubusercontent.com/Ismael-Sallami/personal-finance-manager/main/docs/media/bot-month-close.gif" alt="Month close" data-animated-image="" style="max-width: 100%;"></a></p>
+<p dir="auto"><strong>The website on a phone (made-up data)</strong></p>
+<p dir="auto"><a target="_blank" rel="noopener noreferrer" href="https://github.com/Ismael-Sallami/personal-finance-manager/blob/main/docs/media/website.png"><img loading="lazy" decoding="async" src="https://raw.githubusercontent.com/Ismael-Sallami/personal-finance-manager/main/docs/media/website.png" alt="Home, investments, entries and accounts" style="max-width: 100%;"></a></p>
 <hr>
 <h2 dir="auto" id="full-project-report">Full project report</h2>
 <p dir="auto">A 51-page report walks through the whole project: the design decisions and why<br>
@@ -90,6 +92,14 @@ safely, without <code class="notranslate">eval</code>.</li>
 <li>Import preview: fix categories and amounts before saving, then append to the<br>
 month or replace it.</li>
 <li>Monthly and yearly views with category and cashflow charts.</li>
+</ul>
+<p dir="auto"><strong>Website</strong></p>
+<ul dir="auto">
+<li>Made for the phone first: tabs at the bottom, light or dark following the device,<br>
+and it can be added to the home screen as an app.</li>
+<li>The same total on Home and Accounts, split into banks, savings, investments and cash.</li>
+<li>Tap an investment to see its cost, average price and units, contribute or correct it.</li>
+<li>Entries by day with search and a filter by category.</li>
 </ul>
 <p dir="auto"><strong>Investments</strong></p>
 <ul dir="auto">
@@ -111,6 +121,8 @@ investment platform. Money is <code class="notranslate">Decimal</code> everywher
 <p dir="auto"><strong>Net worth</strong></p>
 <ul dir="auto">
 <li>Bank accounts, savings and cash, added as you like.</li>
+<li>Investing is not spending: it is left out of expenses and shown next to the<br>
+savings.</li>
 <li>Net worth = investments + accounts, with a snapshot per day feeding the<br>
 evolution chart.</li>
 </ul>
@@ -137,8 +149,13 @@ with a chart.</li>
 </ul>
 <p dir="auto"><strong>Telegram bot</strong></p>
 <ul dir="auto">
-<li>Log entries from a chat, with a Confirm/Cancel preview before anything is<br>
-saved.</li>
+<li>Six commands and a fixed row of buttons: <code class="notranslate">/menu</code>, <code class="notranslate">/money</code>, <code class="notranslate">/month</code>,<br>
+<code class="notranslate">/pending</code>, <code class="notranslate">/settings</code>, <code class="notranslate">/web</code>.</li>
+<li>Type an amount and tap the category; undo with one tap. Pasted notes get a<br>
+Confirm/Cancel preview before anything is saved.</li>
+<li>All your money on one screen, in the chat or full screen (Telegram Mini App).</li>
+<li>Asks once a month for the balances no bank can read, and asks before counting<br>
+twice something you typed and the bank also brought.</li>
 <li>Summaries, net worth, balances, categories, cashflow and PDF reports on<br>
 demand.</li>
 <li>Weekly database backup delivered to your own chat.</li>
@@ -155,11 +172,11 @@ demand.</li>
 <tbody>
 <tr>
 <td>Web</td>
-<td>FastAPI, Jinja2, HTMX</td>
+<td>FastAPI, Jinja2</td>
 </tr>
 <tr>
 <td>UI</td>
-<td>Tailwind (compiled), Chart.js</td>
+<td>Plain CSS and JavaScript, no build step; Chart.js (self-hosted, no CDN)</td>
 </tr>
 <tr>
 <td>Data</td>
@@ -255,8 +272,13 @@ enough to try everything. Set it to a Postgres URL for real use.</p>
 </tr>
 <tr>
 <td><code class="notranslate">TIMEZONE</code></td>
-<td>IANA timezone the scheduled jobs run in.</td>
+<td>IANA timezone of the scheduled jobs and of "today".</td>
 <td><code class="notranslate">UTC</code></td>
+</tr>
+<tr>
+<td><code class="notranslate">HISTORY_FROM</code></td>
+<td>First day (<code class="notranslate">yyyy-mm-dd</code>) drawn on the history charts.</td>
+<td>empty (all)</td>
 </tr>
 <tr>
 <td><code class="notranslate">OPENFIGI_API_KEY</code></td>
@@ -438,7 +460,27 @@ database recreate the user with <code class="notranslate">python -m scripts.seed
 <tbody>
 <tr>
 <td><code class="notranslate">/menu</code></td>
-<td>Button menu</td>
+<td>Summary and fixed buttons</td>
+</tr>
+<tr>
+<td><code class="notranslate">/money</code></td>
+<td>All your money, grouped</td>
+</tr>
+<tr>
+<td><code class="notranslate">/month [mm/yyyy]</code></td>
+<td>The month, with buttons to browse and drill down</td>
+</tr>
+<tr>
+<td><code class="notranslate">/settings</code></td>
+<td>Budgets, categories, banks, reports</td>
+</tr>
+<tr>
+<td><code class="notranslate">/update</code></td>
+<td>Confirm the balances no bank can read</td>
+</tr>
+<tr>
+<td><code class="notranslate">/web</code></td>
+<td>The website, and how to add it to your phone</td>
 </tr>
 <tr>
 <td><code class="notranslate">/summary [mm/yyyy]</code></td>
@@ -526,13 +568,23 @@ database recreate the user with <code class="notranslate">python -m scripts.seed
 </tr>
 </tbody>
 </table></markdown-accessiblity-table>
-<p dir="auto">Typing <code class="notranslate">/</code> shows the list (the bot registers its commands with Telegram on boot).</p>
-<p dir="auto">Any other text is read as expense lines and previewed before saving.</p>
+<p dir="auto">Typing <code class="notranslate">/</code> suggests only <code class="notranslate">/menu</code>, <code class="notranslate">/money</code>, <code class="notranslate">/month</code>, <code class="notranslate">/pending</code>, <code class="notranslate">/settings</code>, <code class="notranslate">/web</code>;<br>
+the rest still work when typed and are reachable from buttons.</p>
+<p dir="auto">A bare amount asks for the category; any other text is read as expense lines and<br>
+previewed before saving.</p>
 <hr>
 <h2 dir="auto" id="security">Security</h2>
 <ul dir="auto">
 <li>Password hashed with <strong>bcrypt</strong>; session in a signed <code class="notranslate">httponly</code> cookie with<br>
-<code class="notranslate">samesite=lax</code> (plus <code class="notranslate">secure</code> in production).</li>
+<code class="notranslate">samesite=lax</code> (plus <code class="notranslate">secure</code> in production). It lasts 30 days and changing the<br>
+password closes every open session.</li>
+<li>Sign in with a single-use, 5-minute code from the bot. Every sign-in is notified,<br>
+with a button that closes all sessions and turns the password off.</li>
+<li>The bot answers nobody until <code class="notranslate">TELEGRAM_CHAT_ID</code> is set.</li>
+<li>The Telegram Mini App is read-only and checks Telegram's signature on every request.</li>
+<li>Nothing is loaded from third parties on the website, no script written inside a page<br>
+can run (<code class="notranslate">script-src 'self'</code>), and the bot and cron tokens<br>
+are masked in the logs.</li>
 <li><strong>CSRF token</strong> on every POST form.</li>
 <li>Per-IP sliding window on the login form, so brute force stops after a few<br>
 attempts.</li>
@@ -563,6 +615,7 @@ crept to the top of a module: move it inside the function that uses it.</p>
   services/
     parsers/    myinvestor, traderepublic, kraken, dispatch
     reports/    excel.py  pdf.py  charts.py  generate.py
+    investments_view.py  balances.py  duplicates.py  amounts.py  web_access.py
     aggregation.py  pnl.py  prices.py  symbol_lookup.py  contributions.py
     backup.py   bot.py     bot_portfolio.py  extractos.py  expenses_parse.py
     bank_sync.py  enablebanking.py  insights.py  bot_banks.py
