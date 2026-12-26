@@ -56,9 +56,11 @@ tools/build-docs.sh          builds the seven reports
 <li><code class="notranslate">latexmk</code>, and <code class="notranslate">-shell-escape</code> enabled, which <code class="notranslate">minted</code> needs.</li>
 </ul>
 <h2 dir="auto" id="build-and-run">Build and run</h2>
-<div class="highlight highlight-source-shell" dir="auto"><pre class="notranslate">bash tools/build-docs.sh          <span class="pl-c"><span class="pl-c">#</span> the seven reports, the same as the CI</span></pre></div>
+<pre lang="bash" class="notranslate"><code class="notranslate">bash tools/build-docs.sh          # the seven reports, the same as the CI
+</code></pre>
 <p dir="auto">Or one at a time:</p>
-<div class="highlight highlight-source-shell" dir="auto"><pre class="notranslate"><span class="pl-c1">cd</span> docs/practice-2-part-1 <span class="pl-k">&amp;&amp;</span> latexmk -pdf -shell-escape main.tex</pre></div>
+<pre lang="bash" class="notranslate"><code class="notranslate">cd docs/practice-2-part-1 &amp;&amp; latexmk -pdf -shell-escape main.tex
+</code></pre>
 <p dir="auto">The CI runs inside the <code class="notranslate">texlive/texlive</code> image and uploads the seven PDFs as an artifact, so<br>
 the built documents can be downloaded from any run without installing TeX.</p>
 <h2 dir="auto" id="results">Results</h2>
