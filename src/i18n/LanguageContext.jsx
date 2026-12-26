@@ -7,7 +7,8 @@ function detectInitial() {
   const saved = typeof localStorage !== 'undefined' && localStorage.getItem('lang')
   if (saved === 'es' || saved === 'en') return saved
   const nav = typeof navigator !== 'undefined' ? navigator.language || '' : ''
-  return nav.toLowerCase().startsWith('en') ? 'en' : 'es'
+  // English for everyone who does not browse in Spanish, not just for English speakers.
+  return nav.toLowerCase().startsWith('es') ? 'es' : 'en'
 }
 
 export function LanguageProvider({ children }) {

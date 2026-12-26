@@ -3,7 +3,6 @@ import { Link } from 'react-router-dom'
 import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion'
 import { ArrowUpRight } from 'lucide-react'
 
-import CountUp from './CountUp.jsx'
 import { experience, isOngoing, localizeRole } from '../data/experience.js'
 import { useI18n } from '../i18n/LanguageContext.jsx'
 
@@ -14,7 +13,7 @@ function Figure({ figure }) {
   const inner = (
     <>
       <span className="font-display text-2xl accent-text">
-        <CountUp value={figure.value} />
+        {figure.value}
       </span>
       <span className="text-sm text-cool">{figure.label}</span>
       {(figure.url || figure.to) && (
@@ -96,8 +95,8 @@ export default function Timeline() {
                 {r.org} <span className="text-cool">· {r.place}</span>
               </p>
 
-              {/* Guarded, not assumed: the roles come from a spreadsheet now, and an
-                  empty tags cell used to throw. App.jsx sends every unknown route to
+              {/* Guarded, not assumed: the roles are edited by hand, and a
+                  missing tags list used to throw. App.jsx sends every unknown route to
                   Home, so that TypeError blanked far more than this list. */}
               {r.tags?.length > 0 && (
                 <div className="mt-3 flex flex-wrap gap-2">

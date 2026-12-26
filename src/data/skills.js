@@ -1,9 +1,9 @@
-import list from './skills.generated.json'
-import categories from './skills.categories.generated.json'
+import list from './skills.json'
+import categories from './skills.categories.json'
 
-// Most icons live in devicon, where the file name repeats the slug, so the sheet stores
+// Most icons live in devicon, where the file name repeats the slug, so skills.json stores
 // the slug and the URL is built here. That keeps the pattern in one place rather than
-// baked into thirty rows of generated data. Anything already a URL, like the two flags,
+// baked into thirty entries. Anything already a URL, like the two flags,
 // passes through.
 const iconUrl = (slug) =>
   /^https:\/\//.test(slug)
@@ -25,11 +25,10 @@ const iconUrl = (slug) =>
 // The two levels left are the C1 and Nativo, which are CEFR and a fact. That is the test
 // a level has to pass to stay: someone other than me defined it.
 //
-// The list and its groupings live in a Google Sheet now; scripts/sync-skills.mjs writes
-// both JSON files. Adding a category is a row, not an edit in three places.
+// The list lives in skills.json and its groupings in skills.categories.json.
 export const CATEGORIES = categories.map((c) => c.slug)
 
-// The heading over each group. It comes from the sheet rather than from strings.js,
+// The heading over each group. It comes from skills.categories.json rather than from strings.js,
 // because a category invented there would otherwise render without a name.
 export function categoryLabel(slug, lang) {
   const c = categories.find((x) => x.slug === slug)

@@ -2,5 +2,9 @@
   {
     "slug": "InfoBoys/RecursosHumanosCaixaBank",
     "reason": "22 commits, but it is group coursework in a shared university org, not somebody else's open source project"
+  },
+  {
+    "sha256": "5c9940d1c0485f992745dcf2f86d1d3ecf527e77ecbacaf3061351b670f51e83",
+    "reason": "Private group project, listed by hash so its name stays out of this repository"
   }
 ]

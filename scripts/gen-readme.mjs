@@ -10,7 +10,7 @@
 import { readFileSync, writeFileSync } from 'node:fs'
 
 const projectsSrc = readFileSync('src/data/projects.js', 'utf8')
-const skills = JSON.parse(readFileSync('src/data/skills.generated.json', 'utf8'))
+const skills = JSON.parse(readFileSync('src/data/skills.json', 'utf8'))
 const generated = JSON.parse(readFileSync('src/data/contributions.generated.json', 'utf8'))
 const contribSrc = readFileSync('src/data/contributions.js', 'utf8')
 
@@ -54,9 +54,9 @@ const contribBlock = [
 ].join('\n')
 
 // Skills carry a category, not a score, grouped the way the site and the CV group them.
-// The headings come from the sheet along with the skills, so the README cannot end up
+// The headings come from skills.categories.json along with the skills, so the README cannot end up
 // calling a group something the site does not.
-const categories = JSON.parse(readFileSync('src/data/skills.categories.generated.json', 'utf8'))
+const categories = JSON.parse(readFileSync('src/data/skills.categories.json', 'utf8'))
 
 const skillsBlock = categories
   .map(({ slug, en: label }) => {
@@ -85,7 +85,7 @@ readme = readme.replace(
   `$1${projects.length}$2`,
 )
 readme = readme.replace(
-  /(\| `src\/data\/skills\.generated\.json` \| the )\d+( skills)/,
+  /(\| `src\/data\/skills\.json` \| the )\d+( skills)/,
   `$1${skills.length}$2`,
 )
 writeFileSync('README.md', readme)

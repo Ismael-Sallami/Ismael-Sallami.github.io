@@ -14,15 +14,14 @@
     "desc": "Integré OpenSPP como cuarto Digital Public Good de la herramienta de despliegue en Kubernetes de Mifos, con su Helm chart escrito de cero porque no existía ninguno. El alta pasó de un docker-compose a mano a una sola orden.",
     "figure": {
       "value": "20 PRs",
-      "label": "mergeados upstream · {commits} commits",
-      "url": "https://summerofcode.withgoogle.com/programs/2026/projects/RppPk6jU",
-      "source": "openMF/mifos-gazelle"
+      "label": "mergeados durante el programa",
+      "url": "https://summerofcode.withgoogle.com/programs/2026/projects/RppPk6jU"
     },
     "en": {
       "place": "Remote",
       "dates": "May — Aug 2026",
       "desc": "Integrated OpenSPP as a fourth Digital Public Good into Mifos’ Kubernetes deployment tool, writing its Helm chart from scratch since none existed. Setup went from a hand-run docker-compose to one command.",
-      "figureLabel": "merged upstream · {commits} commits"
+      "figureLabel": "merged during the programme"
     }
   },
   {
@@ -71,7 +70,7 @@
       "role": "AI Research Intern",
       "org": "Cátedra GPU Solutions, University of Granada",
       "place": "Granada, Spain",
-      "dates": "may 2026 — actualidad",
+      "dates": "May 2026 — Present",
       "tags": [
         "Energy efficiency",
         "AI",
@@ -87,7 +86,7 @@
     "role": "Open Source Contributor",
     "org": "The Mifos Initiative",
     "place": "Remoto",
-    "dates": "Ene 2026 — Actualidad",
+    "dates": "ene 2026 — actualidad",
     "end": null,
     "tags": [
       "Python",
@@ -95,7 +94,7 @@
       "Git",
       "Integration Testing"
     ],
-    "desc": "Contribuciones iniciales y análisis de la arquitectura del ecosistema Mifos mediante el envío de pull requests y la ejecución de pruebas de integración, lo que propició mi selección para Google Summer of Code 2026. Continuidad activa en el repositorio para profundizar en la plataforma.",
+    "desc": "Empecé con mis primeros pull requests y pruebas de integración, y eso me abrió la puerta a Google Summer of Code. Sigo contribuyendo al proyecto.",
     "figure": {
       "value": "{prs} PRs",
       "label": "mergeados · {commits} commits",
@@ -113,7 +112,7 @@
         "Git",
         "Integration Testing"
       ],
-      "desc": "Early contributions and architecture research across the Mifos platform, submitting initial pull requests and running integration tests that led to my selection for Google Summer of Code 2026. Ongoing contributions continue to further refine domain knowledge.",
+      "desc": "I started with my first pull requests and integration tests, which opened the door to Google Summer of Code. I still contribute to the project.",
       "figureLabel": "merged upstream · {commits} commits"
     }
   }

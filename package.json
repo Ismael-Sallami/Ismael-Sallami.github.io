@@ -13,9 +13,8 @@
     "check:repos": "node scripts/check-missing-repos.mjs",
     "sync:contributions": "node scripts/sync-contributions.mjs",
     "sync:projects": "node scripts/sync-projects.mjs",
-    "sync:experience": "node scripts/sync-experience.mjs",
-    "sync:skills": "node scripts/sync-skills.mjs",
-    "gen:readme": "node scripts/gen-readme.mjs"
+    "gen:readme": "node scripts/gen-readme.mjs",
+    "check:content": "node scripts/check-content.mjs"
   },
   "dependencies": {
     "@fontsource/fraunces": "^5.0.21",

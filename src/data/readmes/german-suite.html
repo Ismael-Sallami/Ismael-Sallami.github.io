@@ -1,0 +1,72 @@
+<p dir="auto">Alemán de cero a B1, con vídeos, gramática, vocabulario y simulacros con el formato del Goethe-Zertifikat A1, A2 y B1. Gratis, sin registro y sin publicidad propia.</p>
+<p dir="auto"><strong>Web:</strong> <a target="_blank" rel="noopener noreferrer" href="https://ismael-sallami.github.io/german-suite/" rel="nofollow">https://ismael-sallami.github.io/german-suite/</a></p>
+<h2 dir="auto" id="qué-incluye">Qué incluye</h2>
+<markdown-accessiblity-table><table role="table">
+<thead>
+<tr>
+<th></th>
+<th>A1</th>
+<th>A2</th>
+<th>B1</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Unidades (2 vídeos de <em>Nicos Weg</em> cada una)</td>
+<td>12</td>
+<td>10</td>
+<td>10</td>
+</tr>
+<tr>
+<td>Temas de gramática con ejercicios</td>
+<td>14</td>
+<td>10</td>
+<td>10</td>
+</tr>
+<tr>
+<td>Palabras con audio, plural y ejemplo</td>
+<td>357</td>
+<td>260</td>
+<td>260</td>
+</tr>
+<tr>
+<td>Simulacros completos</td>
+<td>3</td>
+<td>2</td>
+<td>2</td>
+</tr>
+</tbody>
+</table></markdown-accessiblity-table>
+<ul dir="auto">
+<li><strong>Aprender:</strong> cada unidad lleva dos vídeos con preguntas propias, su gramática, su vocabulario y una tarea para hablar.</li>
+<li><strong>Tarjetas:</strong> repaso espaciado (1, 2, 4, 8, 16 y 32 días), escribiendo la palabra con su artículo.</li>
+<li><strong>Practicar por partes:</strong> cualquier Teil del examen, sin reloj, con explicación de cada respuesta y transcripción del audio.</li>
+<li><strong>Simulacro:</strong> tiempos oficiales, audio que suena las veces que toca y no se puede parar, grabación de Sprechen y nota con el baremo oficial.</li>
+<li><strong>Micrófono:</strong> prueba antes de hablar, nivel en directo y aviso si una grabación sale cortada.</li>
+<li><strong>Tu propia IA:</strong> un botón copia el prompt de corrección, con el baremo, para pegarlo en ChatGPT, Claude o Gemini.</li>
+<li><strong>Progreso:</strong> fecha de examen con ritmo semanal, historial y tus respuestas corregidas. Se guarda en tu navegador y puedes descargar una copia.</li>
+</ul>
+<h2 dir="auto" id="corrección-con-ia-opcional-solo-en-local">Corrección con IA (opcional, solo en local)</h2>
+<p dir="auto">En la web te puntúas tú con el baremo y un modelo delante. En tu ordenador, el servidor local transcribe lo que dices con Whisper y propone los puntos con la CLI de IA que tengas instalada (<code class="notranslate">agy</code>, <code class="notranslate">copilot</code> o <code class="notranslate">claude</code>).</p>
+<div class="highlight highlight-source-shell" dir="auto"><pre class="notranslate">git clone https://github.com/Ismael-Sallami/german-suite.git
+<span class="pl-c1">cd</span> german-suite
+./start.sh</pre></div>
+<p dir="auto">Hace falta Python 3.10+ y <code class="notranslate">ffmpeg</code>. El servidor solo escucha en <code class="notranslate">127.0.0.1</code> y no guarda ni textos ni audios. Al corregir, el texto de tu respuesta se envía al proveedor de la CLI elegida; el audio se transcribe en tu ordenador. Para fijar una: <code class="notranslate">DE_GRADER=claude ./start.sh</code>.</p>
+<h2 dir="auto" id="desarrollo">Desarrollo</h2>
+<p dir="auto">La web es estática, sin dependencias ni compilación. El contenido está en <code class="notranslate">site/data</code> y su formato, en <a target="_blank" rel="noopener noreferrer" href="https://github.com/Ismael-Sallami/german-suite/blob/main/docs/contenido.md">docs/contenido.md</a>.</p>
+<div class="highlight highlight-source-shell" dir="auto"><pre class="notranslate">node tests/check-site.mjs      <span class="pl-c"><span class="pl-c">#</span> enlaces, sintaxis y datos sensibles</span>
+node tests/check-content.mjs   <span class="pl-c"><span class="pl-c">#</span> formato oficial, respuestas y audios</span>
+server/.venv/bin/python server/gen_audio.py   <span class="pl-c"><span class="pl-c">#</span> rehace los audios que hayan cambiado</span></pre></div>
+<h2 dir="auto" id="límites">Límites</h2>
+<ul dir="auto">
+<li>Los textos y las preguntas son originales y siguen las normas públicas del Goethe-Institut (septiembre de 2025), pero no los ha revisado un examinador. Haz también los <a target="_blank" rel="noopener noreferrer" href="https://www.goethe.de/de/spr/kup/prf.html" rel="nofollow">modelos oficiales</a>.</li>
+<li>Las voces son sintéticas.</li>
+<li>Los compañeros de Sprechen están grabados y no reaccionan a lo que dices.</li>
+</ul>
+<p dir="auto">Este proyecto no tiene relación con el Goethe-Institut ni con Deutsche Welle.</p>
+<h2 dir="auto" id="créditos">Créditos</h2>
+<ul dir="auto">
+<li>Vídeos incrustados desde YouTube: <em>Nicos Weg</em> (Deutsche Welle), Easy German, Comprehensible German, Chill German y Learn German with Anja. Los derechos son de sus autores.</li>
+<li>Voces: <a target="_blank" rel="noopener noreferrer" href="https://github.com/OHF-Voice/piper1-gpl">Piper</a> con los modelos Thorsten y Kerstin (CC0) y Eva K y Karlsson (<a target="_blank" rel="noopener noreferrer" href="https://www.caito.de/2019/01/03/the-m-ailabs-speech-dataset/" rel="nofollow">M-AILABS</a>).</li>
+</ul>
+<p dir="auto">Código con licencia <a target="_blank" rel="noopener noreferrer" href="https://github.com/Ismael-Sallami/german-suite/blob/main/LICENSE">MIT</a>. Autor: Ismael Sallami Moreno.</p>

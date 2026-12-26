@@ -1,0 +1,56 @@
+<p dir="auto">A small, reproducible study for <a target="_blank" rel="noopener noreferrer" href="https://github.com/opencost/opencost/issues/4262" data-hovercard-type="issue" data-hovercard-url="/opencost/opencost/issues/4262/hovercard">opencost/opencost#4262</a>.</p>
+<h2 dir="auto" id="question">Question</h2>
+<p dir="auto">OpenCost's collector scrapes every 30 s (<code class="notranslate">COLLECTOR_SCRAPE_INTERVAL</code>) and, for GPU usage, keeps the average and the maximum of the graphics engine activity (<code class="notranslate">DCGM_FI_PROF_GR_ENGINE_ACTIVE</code>, DCGM field 1001, exported as <code class="notranslate">GR_ENGINE_UTIL_RATIO</code> since dcgm-exporter 4.9.0) per window (10 minutes, 1 hour, 1 day; <code class="notranslate">AverageOverTime</code> and <code class="notranslate">MaxOverTime</code> in <code class="notranslate">modules/collector-source/pkg/collector/collector.go</code>). How much does that lose, and is the loss in the 10 minute summary or in the 30 s sampling before it?</p>
+<h2 dir="auto" id="method">Method</h2>
+<p dir="auto"><code class="notranslate">study.py</code> takes a 1 s series of GPU activity in [0, 1] as the truth and, for every 10 minute window, compares the truth with:</p>
+<markdown-accessiblity-table><table role="table">
+<thead>
+<tr>
+<th>Kept</th>
+<th align="right">Numbers per window</th>
+<th>What it is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code class="notranslate">today</code></td>
+<td align="right">2</td>
+<td>Average and maximum of the 30 s values, as the collector keeps them. The busy share is not kept; the maximum is used as a stand-in for the p95.</td>
+</tr>
+<tr>
+<td><code class="notranslate">all-30s</code></td>
+<td align="right">20</td>
+<td>Every 30 s value, with the plain estimators: their average, the share of them above 50 % and their p95.</td>
+</tr>
+<tr>
+<td><code class="notranslate">at-1s</code></td>
+<td align="right">2 (+6)</td>
+<td>Built from the 1 s series: the average and the share of time above 50 %, plus a 6 bucket histogram for the p95 (the upper edge of the bucket holding it, a conservative bound).</td>
+</tr>
+</tbody>
+</table></markdown-accessiblity-table>
+<p dir="auto">Targets: mean, busy share (share of time above 50 %, a threshold chosen for this study) and p95. Errors are absolute, in fractions of full scale; each cell is the mean over windows and, in brackets, the 90th percentile.</p>
+<p dir="auto">The 30 s values come from two exporter models:</p>
+<ul dir="auto">
+<li><code class="notranslate">interval</code>: the average of the last 30 s. NVIDIA documents the DCGM profiling fields, such as <code class="notranslate">GR_ENGINE_UTIL_RATIO</code>, as "an average over a time interval and not an instantaneous value" (<a target="_blank" rel="noopener noreferrer" href="https://docs.nvidia.com/datacenter/dcgm/latest/learn/modules/profiling.html" rel="nofollow">DCGM profiling metrics</a>). The study assumes that interval is the 30 s collection interval.</li>
+<li><code class="notranslate">point</code>: the value at the sampling instant. NVML utilization covers a short window of 1/6 s to 1 s (<a target="_blank" rel="noopener noreferrer" href="https://docs.nvidia.com/deploy/nvml-api/structnvmlUtilization__t.html" rel="nofollow">nvmlUtilization_t</a>), so one reading every 30 s behaves much like a point sample.</li>
+</ul>
+<p dir="auto">For <code class="notranslate">mean</code> and <code class="notranslate">busy</code>, <code class="notranslate">at-1s</code> is exact by construction, since it is computed from the same 1 s series used as the truth. What it shows is that 2 numbers per window, the average plus the busy share instead of the average plus the maximum, keep the busy share in this model, as long as they are computed from fast data.</p>
+<p dir="auto">The model assumes one value every 30 s and 20 values per window; real scrapes can miss or drift. Window errors are pooled across series and are descriptive, not independent observations.</p>
+<h2 dir="auto" id="data">Data</h2>
+<ul dir="auto">
+<li><code class="notranslate">synthetic</code>: two hours of four patterns (steady, 5 s on / 10 s off, random bursts of 3-20 s, busy with short gaps), 5 random seeds. Each trace is also run 30 times, dropping its first 0 to 29 seconds, so that the 30 s samples fall at every possible phase of the pattern (aliasing depends on it); this also shifts and trims the windows, which is why there are 1655 windows rather than 5 x 30 x 12.</li>
+<li><code class="notranslate">llm-powertrace</code>: the 51 inference runs (74 GPU series) of the public LLM-PowerTrace release (<a target="_blank" rel="noopener noreferrer" href="https://arxiv.org/abs/2610.38315" rel="nofollow">paper</a>, <a target="_blank" rel="noopener noreferrer" href="https://systems-power-review.github.io/AI-power-trace-explorer/" rel="nofollow">explorer</a>), GPU utilization, grouped by request arrival pattern. The release is a research-use release for anonymous review and is not included here; download it with the explorer's "Download anonymized dataset" link. The runs were sampled every 100 ms (<code class="notranslate">sampling_interval_observed_median_s</code> is about 0.10 s in the metadata), but the release keeps 600 points per GPU and run: the median spacing per series is 1.4 s (1.2 to 8.4 s). The study holds each value until the next one, on a grid of whole seconds from the first whole second not before the first sample, up to the last sample. That 1 s "truth" is a reconstruction, not a 1 s measurement: events shorter than a few seconds are not well resolved and may be missed or distorted. Series per arrival pattern: closed 42, replay 23, Poisson 7, BurstGPT peak arrival 2. The <code class="notranslate">LICENSE.txt</code> of the downloaded release reads "Research-use release for anonymous review. Do not attempt to re-identify contributors or link the release to an individual or institution", and the explorer repository says the data will be released under CC BY 4.0. No trace data is redistributed here, only aggregate errors per arrival pattern, with citation.</li>
+</ul>
+<h2 dir="auto" id="run">Run</h2>
+<pre class="notranslate"><code class="notranslate">python3 -m pip install numpy
+python3 study.py synthetic
+python3 study.py llm-powertrace path/to/LLM-Power-Trace-Representative-v2
+</code></pre>
+<p dir="auto">Results: <code class="notranslate">results_synthetic.md</code>, <code class="notranslate">results_llm_powertrace.md</code>.</p>
+<h2 dir="auto" id="limits">Limits</h2>
+<ul dir="auto">
+<li>Utilization only; power and the other DCGM fields are not covered yet.</li>
+<li>The real traces are thinned by the release, so they do not show well what short bursts do.</li>
+<li>Reading the profiling fields faster may not be free: NVIDIA documents that some of them are multiplexed and that "collection at higher frequencies will result in zeroes". Whether that affects the graphics engine field at 1 s has not been measured here.</li>
+</ul>

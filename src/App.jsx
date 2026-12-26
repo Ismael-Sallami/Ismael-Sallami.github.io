@@ -3,6 +3,7 @@ import { Routes, Route, useLocation } from 'react-router-dom'
 import { AnimatePresence } from 'framer-motion'
 
 import Nav from './components/Nav.jsx'
+import PageTitle from './components/PageTitle.jsx'
 import ScrollToTop from './components/ScrollToTop.jsx'
 import Footer from './components/Footer.jsx'
 import SceneBoundary from './components/SceneBoundary.jsx'
@@ -42,6 +43,7 @@ export default function App() {
       <div className="grain" />
 
       <ScrollToTop />
+      <PageTitle />
       <Nav />
 
       <main className="relative">

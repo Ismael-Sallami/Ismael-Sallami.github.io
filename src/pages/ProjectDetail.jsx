@@ -58,16 +58,16 @@ export default function ProjectDetail() {
         </Link>
 
         <header className="glass-text mt-6 overflow-hidden rounded-3xl">
-          <div className="relative h-44 md:h-56">
+          <div className="relative h-48 md:h-80">
             <img
               src={project.img}
               alt=""
-              className="absolute inset-0 h-full w-full object-cover opacity-45"
+              className="absolute inset-0 h-full w-full object-cover object-left-top opacity-80"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#0a0d16] via-[#0a0d16]/70 to-transparent" />
+            <div className="absolute inset-0 bg-gradient-to-t from-[#0a0d16] via-[#0a0d16]/20 to-transparent" />
           </div>
 
-          <div className="p-8 pt-0 md:p-12 md:pt-0">
+          <div className="p-6 pt-0 md:p-12 md:pt-0">
             <span className="inline-block rounded-full border border-accent/40 bg-accent/10 px-3 py-1 text-xs font-medium text-accent">
               {project.tag}
             </span>
@@ -93,11 +93,22 @@ export default function ProjectDetail() {
                 href={project.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 font-medium text-ivory transition-colors hover:text-accent"
+                className="inline-flex min-h-11 items-center gap-1 font-medium text-ivory transition-colors hover:text-accent"
               >
                 {t('project.repository')}
                 <ArrowUpRight size={15} />
               </a>
+              {project.demo && (
+                <a
+                  href={project.demo}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex min-h-11 items-center gap-1 font-medium text-accent hover:underline"
+                >
+                  {t('common.demo')}
+                  <ArrowUpRight size={15} />
+                </a>
+              )}
               {project.recognition && (
                 <a
                   href={project.recognition.url}

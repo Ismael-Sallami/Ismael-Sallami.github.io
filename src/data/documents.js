@@ -73,24 +73,26 @@ export const labels = {
     en: 'Trinity ISE Digital · CEFR Level C1 (ISE III)',
     year: '2026',
   },
-  'cambridge-english-b1-2025.pdf': {
-    es: 'Cambridge English · Nivel B1 de Inglés',
-    en: 'Cambridge English · CEFR Level B1',
-    year: '2025',
-  },
 }
 
 // The order the site shows them in. Anything not listed goes after, alphabetically.
 // Nothing to order while docs/CVs/ is empty; a file dropped back in sorts by name.
 const cvOrder = []
 
-// Certifications sort themselves, newest first, from the year in the file name. The list
+// The five worth reading first are named here. Every other certification sorts itself
+// after them, newest first, from the year in the file name. The list
 // used to be written out by hand, so a new one landed at the bottom behind three older
 // ones, which is the opposite of what anybody wants to see first.
 //
 // A file with no year in its name goes after the dated ones rather than pretending to be
 // current, and ties fall back to the name so the order never wobbles between builds.
-const certificateOrder = []
+const certificateOrder = [
+  'trinity-ise-digital-c1-2026.pdf',
+  'gsoc-2026-mifos-initiative.pdf',
+  'hackathon-puleva-primer-premio-2026.pdf',
+  'erasmus-practicas-irlanda-2026.pdf',
+  'oracle-oci-ai-foundations-2025.pdf',
+]
 
 const IMAGE_EXTENSIONS = ['png', 'jpg', 'jpeg']
 

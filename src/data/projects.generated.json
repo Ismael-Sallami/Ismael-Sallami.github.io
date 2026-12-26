@@ -45,6 +45,25 @@
     "hasReadme": true
   },
   {
+    "url": "https://github.com/Ismael-Sallami/agentop",
+    "slug": "agentop",
+    "fullName": "Ismael-Sallami/agentop",
+    "name": "agentop",
+    "headline": "agentop",
+    "description": "btop for your AI coding agents: quotas, pace, autopilot and live processes for Claude, Copilot, Codex, Antigravity, OpenCode and Gemini",
+    "language": "Rust",
+    "topics": [
+      "ai-agents",
+      "cli",
+      "linux",
+      "rust",
+      "tui"
+    ],
+    "homepage": null,
+    "pushedAt": "2026-12-07",
+    "hasReadme": true
+  },
+  {
     "url": "https://github.com/Ismael-Sallami/airline-routes-adt",
     "slug": "airline-routes-adt",
     "fullName": "Ismael-Sallami/airline-routes-adt",
@@ -257,6 +276,42 @@
     "hasReadme": true
   },
   {
+    "url": "https://github.com/Ismael-Sallami/english-c1-suite",
+    "slug": "english-c1-suite",
+    "fullName": "Ismael-Sallami/english-c1-suite",
+    "name": "english-c1-suite",
+    "headline": "English C1 Suite",
+    "description": "Suite web interactiva para preparar el C1 de inglés: simulador Aptis ESOL General, biblioteca de writings y chuleta de Trinity ISE Digital.",
+    "language": "HTML",
+    "topics": [
+      "aptis",
+      "c1",
+      "english",
+      "exam-preparation",
+      "trinity-ise"
+    ],
+    "homepage": "https://ismael-sallami.github.io/english-c1-suite/",
+    "pushedAt": "2026-12-23",
+    "hasReadme": true
+  },
+  {
+    "url": "https://github.com/Ismael-Sallami/french-suite",
+    "slug": "french-suite",
+    "fullName": "Ismael-Sallami/french-suite",
+    "name": "french-suite",
+    "headline": "French Suite",
+    "description": "Francés A1, A2 y B1: vídeos, gramática, vocabulario y simulacros con el formato del DELF",
+    "language": "JavaScript",
+    "topics": [
+      "delf",
+      "french",
+      "language-learning"
+    ],
+    "homepage": "https://ismael-sallami.github.io/french-suite/",
+    "pushedAt": "2026-12-23",
+    "hasReadme": true
+  },
+  {
     "url": "https://github.com/Ismael-Sallami/gaming-headset-3d",
     "slug": "gaming-headset-3d",
     "fullName": "Ismael-Sallami/gaming-headset-3d",
@@ -274,6 +329,23 @@
     ],
     "homepage": "https://ismael-sallami.github.io/gaming-headset-3d/",
     "pushedAt": "2026-11-10",
+    "hasReadme": true
+  },
+  {
+    "url": "https://github.com/Ismael-Sallami/german-suite",
+    "slug": "german-suite",
+    "fullName": "Ismael-Sallami/german-suite",
+    "name": "german-suite",
+    "headline": "German Suite",
+    "description": "Alemán A1, A2 y B1: vídeos, gramática, vocabulario y simulacros con el formato del Goethe-Zertifikat",
+    "language": "JavaScript",
+    "topics": [
+      "german",
+      "goethe-zertifikat",
+      "language-learning"
+    ],
+    "homepage": "https://ismael-sallami.github.io/german-suite/",
+    "pushedAt": "2026-12-23",
     "hasReadme": true
   },
   {
@@ -356,6 +428,19 @@
     "hasReadme": true
   },
   {
+    "url": "https://github.com/Ismael-Sallami/interview-studio",
+    "slug": "interview-studio",
+    "fullName": "Ismael-Sallami/interview-studio",
+    "name": "interview-studio",
+    "headline": "Interview Studio",
+    "description": "Simulador gratuito y local de entrevistas técnicas: problemas en 6 lenguajes, simulacros con voz y avatar, guías y plan de estudio",
+    "language": "Python",
+    "topics": [],
+    "homepage": null,
+    "pushedAt": "2026-12-25",
+    "hasReadme": true
+  },
+  {
     "url": "https://github.com/Ismael-Sallami/irrgarten",
     "slug": "irrgarten",
     "fullName": "Ismael-Sallami/irrgarten",
@@ -388,7 +473,7 @@
       "portfolio"
     ],
     "homepage": "https://ismael-sallami.github.io",
-    "pushedAt": "2026-12-25",
+    "pushedAt": "2026-12-26",
     "hasReadme": true
   },
   {
@@ -540,6 +625,25 @@
     ],
     "homepage": null,
     "pushedAt": "2026-08-18",
+    "hasReadme": true
+  },
+  {
+    "url": "https://github.com/Ismael-Sallami/opencost-gpu-sampling-study",
+    "slug": "opencost-gpu-sampling-study",
+    "fullName": "Ismael-Sallami/opencost-gpu-sampling-study",
+    "name": "opencost-gpu-sampling-study",
+    "headline": "What a 10 minute GPU usage summary loses",
+    "description": "What a 10 minute GPU usage summary loses, for opencost/opencost#4262",
+    "language": "Python",
+    "topics": [
+      "finops",
+      "gpu",
+      "kubernetes",
+      "opencost",
+      "prometheus"
+    ],
+    "homepage": null,
+    "pushedAt": "2026-12-16",
     "hasReadme": true
   },
   {

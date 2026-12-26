@@ -9,6 +9,7 @@
 
 import { writeFile, readFile } from 'node:fs/promises'
 import { execFileSync } from 'node:child_process'
+import { createHash } from 'node:crypto'
 
 const AUTHOR = 'Ismael-Sallami'
 
@@ -76,10 +77,13 @@ async function commitCount(owner, repo) {
   return total
 }
 
-// The same list the site reads, so there is one place to edit it.
+// The same list the site reads, so there is one place to edit it. An entry carries either
+// a `slug` or, when the name itself should not be public, the `sha256` of the lowercase slug.
+const sha256 = (text) => createHash('sha256').update(text).digest('hex')
+
 async function excluded() {
   const entries = JSON.parse(await readFile(EXCLUDE_FILE, 'utf8'))
-  return new Map(entries.map((e) => [e.slug.toLowerCase(), e.reason]))
+  return new Map(entries.map((e) => [e.sha256 ?? sha256(e.slug.toLowerCase()), e]))
 }
 
 const skip = await excluded()
@@ -91,7 +95,7 @@ for (const pr of prs) {
   const [owner, repo] = pr.repository_url.split('/repos/')[1].split('/')
   const slug = `${owner}/${repo}`
   if (OWN_ACCOUNTS.includes(owner.toLowerCase())) continue
-  if (skip.has(slug.toLowerCase())) continue
+  if (skip.has(sha256(slug.toLowerCase()))) continue
   const entry = byRepo.get(slug) ?? { owner, repo, prs: 0 }
   entry.prs += 1
   byRepo.set(slug, entry)
@@ -100,6 +104,8 @@ for (const pr of prs) {
 const rows = []
 for (const entry of byRepo.values()) {
   const meta = await api(`/repos/${entry.owner}/${entry.repo}`)
+  // A local run uses a token that also sees private repositories. None of those belong here.
+  if (meta.private) continue
   rows.push({
     owner: entry.owner,
     repo: entry.repo,
@@ -117,4 +123,4 @@ console.log(`${rows.length} repositories written to src/data/contributions.gener
 for (const r of rows) {
   console.log(`  ${r.owner}/${r.repo}  ${r.prs} PRs, ${r.commits} commits, ${r.lang}`)
 }
-for (const [slug, reason] of skip) console.log(`skipped ${slug}: ${reason}`)
+for (const e of skip.values()) console.log(`skipped ${e.slug ?? '(hidden)'}: ${e.reason}`)

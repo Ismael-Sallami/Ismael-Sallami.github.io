@@ -21,9 +21,13 @@ export default function SkillChip({ skill, index }) {
       // never cleared a -40px trigger, so the last tier stayed at opacity 0 for good.
       viewport={{ once: true, amount: 0 }}
       transition={{ duration: 0.35, delay: (index % 10) * 0.04 }}
-      className="glass-text flex items-center gap-2.5 rounded-full py-2 pl-3 pr-4"
+      className="glass-text flex items-center gap-2.5 rounded-full py-1.5 pl-1.5 pr-4"
     >
-      <img src={skill.icon} alt="" width={20} height={20} loading="lazy" className="shrink-0" />
+      {/* On a light disc: several of these logos are black or navy (Bash, Helm, LaTeX,
+          Markdown) and vanished against the dark chip. */}
+      <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-ivory">
+        <img src={skill.icon} alt="" width={18} height={18} loading="lazy" />
+      </span>
       <span className="text-sm font-medium text-ivory">{skillName(skill, lang)}</span>
       {badge && (
         <span className="rounded-full border border-accent/40 bg-accent/10 px-2 py-0.5 text-xs font-semibold text-accent">

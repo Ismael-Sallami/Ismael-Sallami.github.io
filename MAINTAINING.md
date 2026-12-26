@@ -1,13 +1,14 @@
 # Adding things to the site
 
 Where each kind of content is edited, and what happens afterwards. The short version:
-most of it updates itself, and the two files still edited by hand are the ones where the
-words matter more than the data.
+most of it updates itself, and the files edited by hand are the ones where the words
+matter more than the data.
 
 | What | Edited in | Picked up |
 | --- | --- | --- |
-| Roles in the timeline | a Google Sheet | daily, 07:00 UTC |
-| Skills | the same sheet, another tab | weekly, Mondays |
+| Roles in the timeline | `src/data/experience.json` | on commit |
+| Skills | `src/data/skills.json` | on commit |
+| Filter each project falls under | `src/data/project-areas.json` | on commit |
 | A project's write-up | that repository's own README | daily, 05:30 UTC |
 | A new project | a topic on the repository | daily, once the topic is set |
 | Project cards (image, Spanish copy) | `src/data/projects.js` | on commit |
@@ -22,64 +23,34 @@ another workflow, which GitHub does deliberately so workflows cannot trigger eac
 a loop. For weeks that meant the syncs committed and nothing published, and the data only
 reached the site when some unrelated push happened to redeploy it.
 
-Nothing is ever written when a source cannot be read, so a bad sheet or an API outage
-leaves the last good version serving the site.
+Nothing is ever written when a source cannot be read, so an API outage leaves the last good version serving the site.
 
 ## Adding a role to the timeline
 
-The roles live in a Google Sheet rather than in this repository, so adding a job is a
-row in a spreadsheet. `scripts/sync-experience.mjs` reads the sheet every morning,
-rewrites `experience.generated.json`, commits it and asks for a deploy. Run the workflow by
-hand from the Actions tab if the wait is too long: that is **Run workflow**, not *Re-run all
-jobs*, which replays the old run against the code as it was then.
+Add an object to `src/data/experience.json`. The order there is the order on the page:
+finished roles first, open ones last. Copy an existing entry for the shape.
 
-Two rows per role, one per language, paired by `id`. An English cell left empty falls
-back to the Spanish one, which is why most of them are empty. Only the Spanish row is
-read for `publicar`, `fin`, `cifra_enlace` and `cifra_fuente`, since those describe the
-role rather than its wording.
-
-An empty `fin` means the role is still open, and that is what draws the hollow dot that
-closes the timeline. The order of the Spanish rows is the order on the page.
-
-A figure can quote a live number instead of a frozen one. Put `{prs} PRs` in
-`cifra_valor` and the repository in `cifra_fuente`, and the count is read out of
-`contributions.generated.json` when the page renders. That is why the GSoC figure cannot
-drift away from the one the projects page shows. Only `{prs}` and `{commits}` exist.
-
-The trap worth knowing before it bites: Sheets turns `2026-08-24` into a date value and
-exports it as `24/08/2026`. Import with "Convert text to numbers, dates and formulas"
-switched off, or set the `fin` column to plain text. The sync refuses the converted form
-and says so rather than guessing which number is the month.
+- Spanish goes in the main fields and English inside `en`. Leave a field out of `en` to
+  reuse the Spanish one; an empty string would blank it, so the check refuses it.
+- `end` is a date like `2026-08-24`, or `null` while the role is open, which draws the
+  hollow dot.
+- `figure` can quote a live number: `{prs} PRs` with the repository in `source`. The count
+  comes from `contributions.generated.json`. Only `{prs}` and `{commits}` exist, and both
+  are totals for the repository, not for one period.
 
 ```bash
-npm run sync:experience
+npm run check:content
 ```
 
 ## Adding a skill
 
-Another tab in the same sheet, one row per skill, in the order they should appear.
+Add an object to `src/data/skills.json`. `icon` is a [devicon](https://devicon.dev) slug,
+like `cplusplus`, or a full `https://` URL. `category` is one of the slugs in
+`skills.categories.json`, which also holds the headings and their order. The front page
+asks for `languages` and `infra` by name, so keep those two.
 
-`icono` is either a [devicon](https://devicon.dev) slug, like `cplusplus` or `python`,
-or a full `https://` URL for anything devicon does not have, which is how the two flags
-work.
-
-The categories come out of the same tab, so a new one is a row rather than an edit in
-three files. Put its key in `categoria` and its heading in `categoria_nombre` and
-`categoria_nombre_en`. Only the first row of a group needs the heading; the rest inherit
-it, and two rows naming one category differently is an error rather than a coin toss.
-The groups print in the order they first appear.
-
-One thing the sheet cannot move: the front page asks for `languages` and `infra` by key
-(`Home.jsx`). Renaming their headings is safe, renaming those two keys is not, and the
-sync warns if either disappears.
-
-`nivel` is the badge next to the name, and almost every row leaves it empty on purpose.
-The list used to carry an invented percentage per skill; those went, and what is left is
-a level only when somebody other than him defined it, like a CEFR grade.
-
-```bash
-npm run sync:skills
-```
+`display` is the badge next to the name. Use it only for a level somebody else defined,
+like a CEFR grade.
 
 ## Adding a project
 
@@ -182,7 +153,8 @@ The check no longer fails over a missing title, but it still fails over a name w
 space or an accent, which turns into `%20` and `%C3%B3` once it is a URL, and over a title
 left behind after its file was deleted.
 
-Certifications sort themselves newest first, from the year in the file name. A file with
+The certifications named in `certificateOrder` (`documents.js`) go first. The rest sort
+themselves newest first, from the year in the file name. A file with
 no year in it goes after the dated ones, so `certificado-algo-2026.pdf` lands at the top
 and `certificado-algo.pdf` at the bottom. Putting the year in the name is worth the two
 seconds.
@@ -213,37 +185,16 @@ without a session and answers 429, which means the link looks broken to exactly 
 being sent to verify something. Measured: the commits view returns 429 even on repositories
 unrelated to this site, while the PR list returns 200.
 
-The experience sync warns if a `cifra_enlace` in the sheet points at the commits view.
-
 ## When a sync fails
 
-It fails loudly and changes nothing. The message names the row and the column, and the
-site keeps serving whatever was committed last. The three that actually happen:
+It fails loudly and changes nothing. The site keeps
+serving whatever was committed last. The usual causes are:
 
-- **The sheet stopped being shared.** Google answers a request for an unshared sheet with
-  the sign-in page under status 200, not an error, so the syncs check that what came back
-  is really CSV before parsing a word of it.
-- **A date got converted.** See above.
-- **A category has no heading.** The sync says which one and which column to write it
-  in, rather than printing a group with no name.
-- **An English cell was filled in that should not be.** `publicar`, `fin`, `cifra_enlace`
-  and `cifra_fuente` are read from the Spanish row only. Filling them in on the English
-  row means expecting them to be read there, and being quietly ignored would be worse
-  than being stopped.
+a GitHub API outage, a rate limit, or a README with a path that could not be rewritten.
 
 Run any of them by hand to see the message:
 
 ```bash
-npm run sync:experience
-npm run sync:skills
+npm run sync:contributions
 npm run sync:projects
-```
-
-`--check` validates what is already committed without touching the network, which is
-what `deploy.yml` runs. It is there because a bad role or skill does not break one
-section: unknown routes render the home page, so it takes the whole site with it.
-
-```bash
-node scripts/sync-experience.mjs --check
-node scripts/sync-skills.mjs --check
 ```

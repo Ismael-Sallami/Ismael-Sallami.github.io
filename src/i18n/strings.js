@@ -6,25 +6,26 @@ export const dict = {
     nav: { home: 'Inicio', projects: 'Proyectos', skills: 'Habilidades', certificates: 'Certificaciones', cv: 'CV', cvMenu: 'Elegir CV' },
     hero: {
       titleParts: [
-        { t: 'Construyo ' },
-        { t: 'tecnología', a: true },
-        { t: ' con propósito, en ' },
-        { t: 'cualquier campo', a: true },
+        { t: 'Software ' },
+        { t: 'de principio a fin', a: true },
+        { t: ', con visión de ' },
+        { t: 'negocio', a: true },
         { t: '.' },
       ],
       textPre: 'Soy ',
       name: 'Ismael Sallami Moreno',
       textPost:
-        '. Me apasiona la programación, el desarrollo web y crear soluciones que aporten valor real en cualquier ámbito donde la informática pueda ayudar.',
+        '. Estudio Informática y ADE en la UGR. Desarrollo aplicaciones, automatizo sistemas y trabajo con datos e IA. En 2026 hice Google Summer of Code con Mifos y ahora investigo el consumo energético de la IA en la Cátedra GPU Solutions.',
       contact: 'Contáctame',
       viewProjects: 'Ver proyectos',
+      role: 'Informática y ADE',
       proyectsCount: 'Proyectos',
     },
     about: {
-      kicker: 'Innovación',
-      title: 'Informática al servicio de cualquier campo para generar impacto positivo.',
-      p1: 'La informática es una herramienta transversal: la misma capacidad técnica sirve para levantar un sistema, analizar datos o automatizar lo que hoy se hace a mano. Me interesa aplicarla allá donde aporte valor real.',
-      p2: 'Disfruto explorando campos distintos y construyendo soluciones que mejoren la vida de las personas. Mi objetivo: seguir formándome y participar en proyectos con valor social, integrando habilidad técnica con una visión de crecimiento personal y profesional.',
+      kicker: 'Sobre mí',
+      title: 'Dos carreras y una costumbre: buscar el mejor equilibrio.',
+      p1: 'De la informática me interesa la parte que hace que las cosas funcionen: desplegar, medir y automatizar. Mi TFG estudia cómo servir modelos de lenguaje con menos energía sin perder velocidad.',
+      p2: 'De ADE me llevo la otra mitad de la pregunta: cuánto cuesta y a quién le sirve. Me gusta trabajar en abierto, con código que otros puedan revisar, y por eso contribuyo a proyectos como Mifos.',
     },
     experience: {
       kicker: 'Trayectoria',
@@ -37,12 +38,12 @@ export const dict = {
     },
     skillsPreview: {
       kicker: 'Caja de herramientas',
-      title: 'Habilidades en evolución constante',
+      title: 'Con qué trabajo',
       viewAll: 'Ver todas las habilidades',
     },
     contact: {
       kicker: 'Hablemos',
-      title: 'Página de contacto',
+      title: 'Escríbeme',
       text: '¿Tienes una duda, una propuesta o quieres reportar algo? Rellena el formulario y te responderé lo antes posible.',
       name: 'Tu nombre',
       email: 'Email',
@@ -51,6 +52,9 @@ export const dict = {
     },
     footer: { rights: 'Todos los derechos reservados.', terms: 'Términos', privacy: 'Privacidad' },
     projectsPage: {
+      filterLabel: 'Filtrar por tema',
+      areas: { all: 'Todos', ai: 'IA', systems: 'Sistemas', web: 'Web y 3D', algorithms: 'Algoritmos', data: 'Datos', tools: 'Herramientas' },
+      showMore: 'Ver los {n} restantes',
       kicker: 'Portfolio',
       title: 'Mis trabajos',
       intro:
@@ -81,14 +85,14 @@ export const dict = {
       kicker: 'Stack',
       title: 'Habilidades',
       intro:
-        'Habilidades técnicas y blandas que me permiten abordar proyectos complejos y colaborar en equipos multidisciplinares. Comprometido con el aprendizaje continuo — aún me queda mucho por aprender.',
+        'Los lenguajes y herramientas que uso en mis proyectos, en las prácticas y en la carrera.',
       note:
-        'Agrupadas por tipo, no puntuadas, igual que en mi CV. Un 80% en Python no significa nada sin una escala debajo, así que los únicos niveles que quedan son el C1 y el nativo, que los definió alguien que no soy yo. Son {n}.',
+        'Son {n}, agrupadas por tipo y sin puntuarme a mí mismo. En la página de proyectos se ve cómo las uso.',
     },
     certificatesPage: {
       kicker: 'Documentos',
       title: 'Certificaciones',
-      intro: 'Certificaciones oficiales obtenidas. Visualiza cada credencial en alta resolución o descarga el documento original en PDF.',
+      intro: 'Títulos, premios y prácticas. Pulsa en cualquiera para verlo en grande o descárgalo en PDF.',
       download: 'Descargar',
       viewFull: 'Ver en detalle',
       openPdf: 'Abrir PDF original',
@@ -99,9 +103,9 @@ export const dict = {
       viewCode: 'Ver el código',
       repository: 'Repositorio',
       updated: 'Última actividad',
-      // The READMEs are written in English; saying so is more honest than letting
-      // someone assume the page failed to translate.
-      readmeInEnglish: 'El README viene del repositorio y está en inglés.',
+      // Shown when the README is in the other language, so nobody thinks the page
+      // failed to translate.
+      readmeOther: 'Este texto viene del repositorio y está en inglés.',
       readmeMissing: 'Este repositorio todavía no tiene README.',
       readmeFailed: 'No se ha podido cargar el README.',
       notFound: 'No existe ningún proyecto con esa dirección.',
@@ -137,32 +141,33 @@ export const dict = {
         skills: 'Habilidades',
       },
     },
-    common: { viewProject: 'Ver proyecto' },
+    common: { viewProject: 'Ver proyecto', demo: 'Demo en vivo' },
   },
 
   en: {
     nav: { home: 'Home', projects: 'Projects', skills: 'Skills', certificates: 'Certifications', cv: 'CV', cvMenu: 'Choose a CV' },
     hero: {
       titleParts: [
-        { t: 'I build ' },
-        { t: 'technology', a: true },
-        { t: ' with purpose, for ' },
-        { t: 'any field', a: true },
+        { t: 'Software ' },
+        { t: 'from start to finish', a: true },
+        { t: ', with an eye for ' },
+        { t: 'business', a: true },
         { t: '.' },
       ],
       textPre: "I'm ",
       name: 'Ismael Sallami Moreno',
       textPost:
-        ". I'm passionate about programming, web development and building solutions that add real value in any field where computer science can help.",
+        ". I study Computer Science and Business at the University of Granada. I build applications, automate systems and work with data and AI. In 2026 I did Google Summer of Code with Mifos, and I now research the energy use of AI at the GPU Solutions Chair.",
       contact: 'Contact me',
       viewProjects: 'View projects',
+      role: 'Computer Science and Business',
       proyectsCount: 'Projects',
     },
     about: {
-      kicker: 'Innovation',
-      title: 'Computer science serving any field to create positive impact.',
-      p1: 'Computer science is a cross-cutting tool: the same technical skill builds a system, analyses data or automates what is done by hand today. I want to apply it wherever it adds real value.',
-      p2: "I enjoy exploring different fields and building solutions that improve people's lives. My goal: keep learning and contribute to projects with social value, combining technical skill with a vision of personal and professional growth.",
+      kicker: 'About me',
+      title: 'Two degrees, one habit: finding the best trade-off.',
+      p1: 'What draws me to computer science is the part that makes things run: deploying, measuring and automating. My thesis looks at how to serve language models with less energy without losing speed.',
+      p2: 'Business gives me the other half of the question: what it costs and who it helps. I like working in the open, with code other people can review, which is why I contribute to projects like Mifos.',
     },
     experience: {
       kicker: 'Track record',
@@ -175,12 +180,12 @@ export const dict = {
     },
     skillsPreview: {
       kicker: 'Toolbox',
-      title: 'Skills in constant evolution',
+      title: 'What I work with',
       viewAll: 'View all skills',
     },
     contact: {
       kicker: "Let's talk",
-      title: 'Contact page',
+      title: 'Write to me',
       text: "Got a question, a proposal or something to report? Fill out the form and I'll reply as soon as possible.",
       name: 'Your name',
       email: 'Email',
@@ -189,6 +194,9 @@ export const dict = {
     },
     footer: { rights: 'All rights reserved.', terms: 'Terms', privacy: 'Privacy' },
     projectsPage: {
+      filterLabel: 'Filter by topic',
+      areas: { all: 'All', ai: 'AI', systems: 'Systems', web: 'Web & 3D', algorithms: 'Algorithms', data: 'Data', tools: 'Tools' },
+      showMore: 'Show the other {n}',
       kicker: 'Portfolio',
       title: 'My work',
       intro:
@@ -219,14 +227,14 @@ export const dict = {
       kicker: 'Stack',
       title: 'Skills',
       intro:
-        'Technical and soft skills that let me tackle complex projects and collaborate in multidisciplinary teams. Committed to continuous learning — I still have a lot to learn.',
+        'The languages and tools I use in my projects, at work and in my degree.',
       note:
-        'Grouped by type rather than scored, the same way my CV does it. 80% in Python means nothing without a scale under it, so the only levels left are the C1 and the native, both defined by someone other than me. There are {n}.',
+        'There are {n}, grouped by type, with no scores I gave myself. The projects page shows how I use them.',
     },
     certificatesPage: {
       kicker: 'Documents',
       title: 'Certifications',
-      intro: 'Official credentials and completed certificates. View each document in full resolution or download the original vector PDF.',
+      intro: 'Qualifications, awards and placements. Open any of them full size or download the PDF.',
       download: 'Download',
       viewFull: 'View full certificate',
       openPdf: 'Open original PDF',
@@ -237,7 +245,7 @@ export const dict = {
       viewCode: 'View the code',
       repository: 'Repository',
       updated: 'Last activity',
-      readmeInEnglish: '',
+      readmeOther: 'This text comes from the repository and is in Spanish.',
       readmeMissing: 'This repository has no README yet.',
       readmeFailed: 'The README could not be loaded.',
       notFound: 'No project lives at that address.',
@@ -273,6 +281,6 @@ export const dict = {
         skills: 'Skills',
       },
     },
-    common: { viewProject: 'View project' },
+    common: { viewProject: 'View project', demo: 'Live demo' },
   },
 }

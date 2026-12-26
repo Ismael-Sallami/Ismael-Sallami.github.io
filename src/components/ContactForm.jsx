@@ -15,6 +15,8 @@ export default function ContactForm() {
         type="text"
         name="name"
         required
+        autoComplete="name"
+        aria-label={t('contact.name')}
         placeholder={t('contact.name')}
         className="rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-ivory outline-none transition-colors focus:border-accent"
       />
@@ -22,6 +24,8 @@ export default function ContactForm() {
         type="email"
         name="email"
         required
+        autoComplete="email"
+        aria-label={t('contact.email')}
         placeholder={t('contact.email')}
         className="rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-ivory outline-none transition-colors focus:border-accent"
       />
@@ -29,6 +33,7 @@ export default function ContactForm() {
         name="message"
         required
         rows={5}
+        aria-label={t('contact.message')}
         placeholder={t('contact.message')}
         className="resize-none rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-ivory outline-none transition-colors focus:border-accent"
       />

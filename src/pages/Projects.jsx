@@ -1,9 +1,11 @@
+import { useState } from 'react'
+import { useSearchParams } from 'react-router-dom'
 import { ArrowUpRight, Sparkles } from 'lucide-react'
 
 import PageWrap from '../components/PageWrap.jsx'
 import PageHeader from '../components/PageHeader.jsx'
 import ProjectCard from '../components/ProjectCard.jsx'
-import { mergeProjects, localizeProject, getRecognitions } from '../data/projects.js'
+import { AREAS, areaOf, mergeProjects, localizeProject, getRecognitions } from '../data/projects.js'
 import { contributions, localizeContribution } from '../data/contributions.js'
 import { useI18n } from '../i18n/LanguageContext.jsx'
 
@@ -11,9 +13,27 @@ import { useI18n } from '../i18n/LanguageContext.jsx'
 // repository that carries the topic and has no card of its own.
 const allProjects = mergeProjects()
 
+// How many cards show before the button. Forty-odd in a single column is twenty screens
+// of phone, and the open source work sits underneath all of them.
+const FIRST = 10
+
 export default function Projects() {
   const { t, lang } = useI18n()
   const recognitions = getRecognitions(lang)
+
+  // In the URL rather than in state, so going back from a project keeps the filter.
+  const [params, setParams] = useSearchParams()
+  const area = AREAS.includes(params.get('area')) ? params.get('area') : 'all'
+  const [expanded, setExpanded] = useState(false)
+
+  const matching = area === 'all' ? allProjects : allProjects.filter((p) => areaOf(p) === area)
+  const visible = expanded ? matching : matching.slice(0, FIRST)
+  const hidden = matching.length - visible.length
+
+  const choose = (next) => {
+    setExpanded(false)
+    setParams(next === 'all' ? {} : { area: next }, { replace: true, preventScrollReset: true })
+  }
 
   return (
     <PageWrap>
@@ -24,15 +44,45 @@ export default function Projects() {
           intro={t('projectsPage.intro')}
         />
 
-        <div className="mt-14 grid gap-5 md:grid-cols-2">
-          {allProjects.map((p, i) => (
-            <ProjectCard key={p.url} project={localizeProject(p, lang)} index={i} large={p.featured} />
+        <div role="group" aria-label={t('projectsPage.filterLabel')} className="mt-10 flex flex-wrap gap-2">
+          {['all', ...AREAS].map((a) => (
+            <button
+              key={a}
+              onClick={() => choose(a)}
+              aria-pressed={area === a}
+              className={`min-h-11 rounded-full border px-4 text-sm font-medium transition-colors ${
+                area === a
+                  ? 'border-accent bg-accent text-void'
+                  : 'border-white/12 bg-void/70 text-ivory hover:border-accent'
+              }`}
+            >
+              {t('projectsPage.areas')[a]}{' '}
+              <span className="opacity-70">
+                {a === 'all' ? allProjects.length : allProjects.filter((p) => areaOf(p) === a).length}
+              </span>
+            </button>
           ))}
         </div>
 
+        <div className="mt-6 grid gap-5 md:grid-cols-2">
+          {visible.map((p, i) => (
+            <ProjectCard key={p.url} project={localizeProject(p, lang)} index={i} />
+          ))}
+        </div>
+        {hidden > 0 && (
+          <div className="mt-8 text-center">
+            <button
+              onClick={() => setExpanded(true)}
+              className="min-h-11 rounded-full border border-accent/60 bg-void/70 px-6 font-medium text-accent transition-colors hover:bg-accent hover:text-void"
+            >
+              {t('projectsPage.showMore').replace('{n}', hidden)}
+            </button>
+          </div>
+        )}
+
         {/* RECOGNITION: XERJ CORPUS HUB (auto-populated from recognized projects) */}
         {recognitions.length > 0 && (
-          <div className="glass-text mt-24 rounded-3xl p-8 md:p-12 relative overflow-hidden border border-purple-500/20">
+          <div className="glass-text mt-24 rounded-3xl p-6 md:p-12 relative overflow-hidden border border-purple-500/20">
             <div className="absolute top-0 right-0 -mr-20 -mt-20 h-72 w-72 rounded-full bg-gradient-to-br from-purple-500/15 via-accent/10 to-transparent blur-3xl pointer-events-none" />
 
             <div className="relative z-10">
@@ -143,7 +193,7 @@ export default function Projects() {
         {/* Other people's projects I contributed to. A row each instead of a card, so
             nothing in this block reads as a repository of mine. Each link opens the
             upstream commit list filtered to my commits, which is the checkable part. */}
-        <div className="glass-text mt-16 rounded-3xl p-8 md:p-12">
+        <div className="glass-text mt-16 rounded-3xl p-6 md:p-12">
           <h2 className="font-display text-3xl tracking-tightest md:text-4xl">
             {t('contributions.title')}
           </h2>

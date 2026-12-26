@@ -61,11 +61,11 @@ export default function Certificates() {
               {/* Card Header */}
               <div className="flex items-center justify-between gap-3 border-b border-white/8 px-4 py-3.5 sm:px-5">
                 <div className="flex min-w-0 items-center gap-2.5">
-                  <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-accent/30 bg-accent/10 text-accent">
+                  <span className="hidden h-7 w-7 shrink-0 items-center justify-center sm:flex rounded-lg border border-accent/30 bg-accent/10 text-accent">
                     <Award size={15} />
                   </span>
                   <div className="min-w-0">
-                    <h3 className="truncate font-display text-sm font-medium text-ivory sm:text-base">
+                    <h3 className="font-display text-base font-medium leading-snug text-ivory">
                       {d.title}
                     </h3>
                   </div>
@@ -81,7 +81,7 @@ export default function Certificates() {
                     type="button"
                     onClick={() => setSelectedIdx(idx)}
                     aria-label={`${t('certificatesPage.viewFull')}: ${d.title}`}
-                    className="flex h-8 w-8 items-center justify-center rounded-lg border border-white/10 text-cool transition-colors hover:border-white/20 hover:text-ivory"
+                    className="flex h-11 w-11 items-center justify-center rounded-lg border border-white/10 text-cool transition-colors hover:border-white/20 hover:text-ivory"
                   >
                     <Maximize2 size={15} />
                   </button>
@@ -89,7 +89,7 @@ export default function Certificates() {
                     href={d.url}
                     download={d.file}
                     aria-label={`${t('certificatesPage.download')}: ${d.title}`}
-                    className="flex h-8 w-8 items-center justify-center rounded-lg border border-white/10 text-cool transition-colors hover:border-accent/40 hover:text-accent"
+                    className="flex h-11 w-11 items-center justify-center rounded-lg border border-white/10 text-cool transition-colors hover:border-accent/40 hover:text-accent"
                   >
                     <Download size={15} />
                   </a>
@@ -190,7 +190,7 @@ export default function Certificates() {
                     type="button"
                     onClick={handleClose}
                     aria-label={t('certificatesPage.close')}
-                    className="flex h-8 w-8 items-center justify-center rounded-lg border border-white/10 text-cool transition-colors hover:border-white/20 hover:text-ivory"
+                    className="flex h-11 w-11 items-center justify-center rounded-lg border border-white/10 text-cool transition-colors hover:border-white/20 hover:text-ivory"
                   >
                     <X size={16} />
                   </button>

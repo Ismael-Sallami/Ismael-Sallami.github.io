@@ -1,0 +1,47 @@
+<p dir="auto">Simulador gratuito para preparar entrevistas técnicas en tu propio ordenador. Resuelves problemas que se compilan y ejecutan de verdad, haces simulacros con reloj y repreguntas, y sigues un plan de estudio con repasos.</p>
+<p dir="auto">Todo queda en tu equipo: no hay cuentas ni servidor externo.</p>
+<h2 dir="auto" id="qué-incluye">Qué incluye</h2>
+<ul dir="auto">
+<li><strong>77 problemas de algoritmos</strong> con enunciado propio, pruebas ocultas, vídeo y solución comentada en Python, C++20, Java, Go, TypeScript y Rust.</li>
+<li><strong>8 guías de lenguajes</strong> con ejemplos ejecutables, vídeos y tests: Python, C++, Java, Go, TypeScript, Rust, SQL y Bash.</li>
+<li><strong>Simulacro de entrevista</strong> con reloj en el servidor: algoritmos, comportamiento, diseño de sistemas y SRE.</li>
+<li><strong>Entrevistador con voz y avatar</strong> (opcional), en inglés o español. Contestas con el micrófono y el audio no sale de tu equipo.</li>
+<li><strong>42 preguntas</strong> con rúbrica, pistas y esquema de respuesta.</li>
+<li><strong>24 fichas de empresas</strong> que separan lo que publica la empresa, lo que cuentan los candidatos y lo que no se sabe. Cada dato lleva su fuente.</li>
+<li><strong>Plan de estudio</strong>, repaso espaciado y banco de historias STAR.</li>
+</ul>
+<h2 dir="auto" id="instalación">Instalación</h2>
+<p dir="auto">Necesitas Linux o macOS, Python 3.12 o posterior y Node 22 o posterior. Se ha probado en Ubuntu con Python 3.13.</p>
+<div class="highlight highlight-source-shell" dir="auto"><pre class="notranslate">git clone https://github.com/Ismael-Sallami/interview-studio.git
+<span class="pl-c1">cd</span> interview-studio
+python3 -m venv backend/.venv
+backend/.venv/bin/pip install -r backend/requirements.txt
+npm --prefix frontend ci
+./start.sh --prod</pre></div>
+<p dir="auto">Abre la dirección que aparece en la terminal, normalmente <code class="notranslate">http://127.0.0.1:8780</code>.</p>
+<p dir="auto">Python y TypeScript funcionan con lo anterior. Para los demás lenguajes hace falta su compilador en el <code class="notranslate">PATH</code>: <code class="notranslate">g++</code> con C++20, JDK 17, Go o <code class="notranslate">rustc</code>. La barra superior indica cuáles ha encontrado.</p>
+<h2 dir="auto" id="voz-y-avatar-opcional">Voz y avatar (opcional)</h2>
+<div class="highlight highlight-source-shell" dir="auto"><pre class="notranslate">./scripts/setup_voice.sh</pre></div>
+<p dir="auto">Descarga unos 1,2 GB: Kokoro para hablar y Whisper para entenderte, los dos en local. Después marca «Con voz y avatar» al crear un simulacro. Usa auriculares si activas el modo manos libres. Si no lo instalas, todo sigue funcionando por texto.</p>
+<p dir="auto">El avatar es un dibujo animado que mueve la boca con el audio, no una persona realista. Las licencias de los modelos están en <a target="_blank" rel="noopener noreferrer" href="https://github.com/Ismael-Sallami/interview-studio/blob/main/docs/THIRD_PARTY.md">docs/THIRD_PARTY.md</a>.</p>
+<h2 dir="auto" id="corrección-con-ia-opcional">Corrección con IA (opcional)</h2>
+<p dir="auto">La corrección del código y las repreguntas del simulacro usan la CLI de Antigravity (<code class="notranslate">agy</code>), si la tienes instalada y con sesión iniciada. En ese caso, tu código y tus respuestas, ya en texto, se envían a ese servicio. Cada réplica tarda entre 5 y 15 segundos.</p>
+<p dir="auto">Sin ella, los problemas, las guías, el plan y el simulacro siguen funcionando. El simulacro usa entonces preguntas fijas y autoevaluación.</p>
+<h2 dir="auto" id="seguridad">Seguridad</h2>
+<p dir="auto">La aplicación ejecuta el código que escribes <strong>con los permisos de tu usuario</strong>. Tiene límites de tiempo y memoria, pero no es una jaula de seguridad: no pegues código en el que no confíes. Solo atiende peticiones de tu propia máquina; no la expongas a internet.</p>
+<h2 dir="auto" id="tus-datos">Tus datos</h2>
+<p dir="auto">El progreso, los simulacros y las historias se guardan en <code class="notranslate">data/studio.db</code>, que git ignora. Las ofertas que te interesan van en <code class="notranslate">content/targets/</code>: vienen dos de ejemplo para que copies el formato.</p>
+<h2 dir="auto" id="añadir-contenido">Añadir contenido</h2>
+<p dir="auto">Cada problema es un <code class="notranslate">content/problems/dsa/&lt;slug&gt;/problem.json</code>.</p>
+<div class="highlight highlight-source-shell" dir="auto"><pre class="notranslate">backend/.venv/bin/python scripts/import_pack.py validate       <span class="pl-c"><span class="pl-c">#</span> esquema</span>
+backend/.venv/bin/python scripts/crosscheck_problems.py        <span class="pl-c"><span class="pl-c">#</span> resultados con otro método</span>
+backend/.venv/bin/python -m pytest backend/tests -q            <span class="pl-c"><span class="pl-c">#</span> todo</span></pre></div>
+<h2 dir="auto" id="limitaciones">Limitaciones</h2>
+<ul dir="auto">
+<li>Los procesos de selección cambian. Las fichas llevan fecha; comprueba siempre la web de la empresa.</li>
+<li>La práctica por empresa es una previsión, no una lista de preguntas reales.</li>
+<li>En algunos problemas, una solución más lenta de lo ideal puede pasar las pruebas.</li>
+</ul>
+<h2 dir="auto" id="licencia-y-avisos">Licencia y avisos</h2>
+<p dir="auto">Código y contenido propio bajo licencia <a target="_blank" rel="noopener noreferrer" href="https://github.com/Ismael-Sallami/interview-studio/blob/main/LICENSE">MIT</a>. Los enunciados son propios y enlazan al problema original de LeetCode; los vídeos son de sus autores y solo se enlazan. Proyecto personal sin relación con LeetCode ni con ninguna de las empresas citadas, cuyas marcas son de sus dueños.</p>
+<p dir="auto">El estilo visual parte de los documentos de <a target="_blank" rel="noopener noreferrer" href="https://github.com/VoltAgent/awesome-design-md">awesome-design-md</a> (MIT).</p>

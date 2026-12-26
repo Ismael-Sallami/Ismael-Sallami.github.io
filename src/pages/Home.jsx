@@ -8,9 +8,10 @@ import SkillGroups from '../components/SkillGroups.jsx'
 import Timeline from '../components/Timeline.jsx'
 import ContactForm from '../components/ContactForm.jsx'
 import { mergeProjects, localizeProject } from '../data/projects.js'
+import { highlight } from '../data/highlight.js'
 import { profile, degreeBadge } from '../data/profile.js'
 import { useI18n } from '../i18n/LanguageContext.jsx'
-import portrait from '../../assets/images/ismael-sallami.png'
+import portrait from '../../assets/images/ismael-sallami.webp'
 
 const stagger = {
   hidden: {},
@@ -33,11 +34,11 @@ function SectionTitle({ kicker, children }) {
 }
 
 // Driven by the flag rather than by array position, so reordering the data cannot
-// silently change what the front page shows. The flag marks the same six that are
-// pinned on the GitHub profile, so both places tell the same story.
+// silently change what the front page shows. The flag is
+// set on five cards in projects.js, and highlight.js opens the section.
 const allProjects = mergeProjects()
 
-// Only hand-written cards are ever featured, so this stays the same six it always was.
+// Only hand-written cards are ever featured.
 const featuredProjects = allProjects.filter((p) => p.featured)
 
 export default function Home() {
@@ -52,7 +53,7 @@ export default function Home() {
           <div>
             <motion.p
               variants={rise}
-              className="mb-5 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-1.5 text-sm text-cool"
+              className="mb-5 inline-flex items-center gap-2 rounded-full border border-white/10 bg-void/40 px-4 py-1.5 text-sm text-ivory/80"
             >
               <GraduationCap size={15} className="text-accent" /> {degreeBadge(lang)}
             </motion.p>
@@ -67,7 +68,7 @@ export default function Home() {
               )}
             </motion.h1>
 
-            <motion.p variants={rise} className="mt-6 max-w-xl text-lg text-cool">
+            <motion.p variants={rise} className="mt-6 max-w-xl text-lg text-ivory/80">
               {t('hero.textPre')}
               <span className="text-ivory">{t('hero.name')}</span>
               {t('hero.textPost')}
@@ -80,11 +81,11 @@ export default function Home() {
               <Link to="/projects" className="flex items-center gap-1.5 rounded-full border border-white/15 px-6 py-3 font-medium transition-colors hover:border-accent">
                 {t('hero.viewProjects')} <ArrowUpRight size={18} />
               </Link>
-              <div className="flex items-center gap-3 pl-2">
-                <a href="https://github.com/Ismael-Sallami" target="_blank" rel="noopener noreferrer" aria-label="GitHub" className="text-cool transition-colors hover:text-accent">
+              <div className="flex items-center gap-1">
+                <a href="https://github.com/Ismael-Sallami" target="_blank" rel="noopener noreferrer" aria-label="GitHub" className="grid h-11 w-11 place-items-center text-ivory/80 transition-colors hover:text-accent">
                   <Github size={22} />
                 </a>
-                <a href={profile.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" className="text-cool transition-colors hover:text-accent">
+                <a href={profile.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" className="grid h-11 w-11 place-items-center text-ivory/80 transition-colors hover:text-accent">
                   <Linkedin size={22} />
                 </a>
               </div>
@@ -94,7 +95,7 @@ export default function Home() {
           <motion.div variants={rise} className="relative mx-auto w-full max-w-sm">
             <div className="absolute -inset-4 rounded-[2rem] bg-gradient-to-tr from-accent/30 to-accent2/20 blur-2xl" />
             <div className="glass relative overflow-hidden rounded-[2rem] p-2">
-              <img src={portrait} alt="Ismael Sallami" className="rounded-[1.5rem] object-cover" />
+              <img src={portrait} width="768" height="768" alt="Ismael Sallami" className="rounded-[1.5rem] object-cover" />
             </div>
             <div className="glass-text absolute -bottom-5 -left-5 rounded-2xl px-5 py-3">
               {/* Counted from the data so it cannot go stale: it said 10+ with fifteen listed. */}
@@ -106,10 +107,10 @@ export default function Home() {
       </section>
 
       {/* ABOUT */}
-      <section id="about" className="mx-auto max-w-6xl px-5 py-24">
+      <section id="about" className="mx-auto max-w-6xl px-5 py-12 md:py-24">
         {/* Panelled, like every section below the hero: the blob sits behind all of
             them and bare body text over it measures 1.13:1. See .glass-text. */}
-        <div className="glass-text rounded-3xl p-8 md:p-12">
+        <div className="glass-text rounded-3xl p-6 md:p-12">
           <SectionTitle kicker={t('about.kicker')}>{t('about.title')}</SectionTitle>
           <div className="grid gap-8 text-cool md:grid-cols-2">
             <p>{t('about.p1')}</p>
@@ -119,52 +120,54 @@ export default function Home() {
       </section>
 
       {/* EXPERIENCE */}
-      <section id="experience" className="mx-auto max-w-6xl px-5 py-24">
-        <div className="glass-text rounded-3xl p-8 md:p-12">
+      <section id="experience" className="mx-auto max-w-6xl px-5 py-12 md:py-24">
+        <div className="glass-text rounded-3xl p-6 md:p-12">
           <SectionTitle kicker={t('experience.kicker')}>{t('experience.title')}</SectionTitle>
           <Timeline />
         </div>
       </section>
 
       {/* FEATURED PROJECTS */}
-      <section className="mx-auto max-w-6xl px-5 py-24">
+      <section className="mx-auto max-w-6xl px-5 py-12 md:py-24">
         <SectionTitle kicker={t('featured.kicker')}>{t('featured.title')}</SectionTitle>
         <div className="grid gap-5 md:grid-cols-2">
+          <ProjectCard project={localizeProject(highlight, lang)} index={0} large />
           {featuredProjects.map((p, i) => (
-            // The first and the last go full width. With an even number of cards that
-            // closes both rows cleanly; making only the first one wide would leave the
-            // last card alone in its row.
+            // The last one goes full width, like the highlight above: with five cards
+            // that closes every row.
             <ProjectCard
               key={p.url}
               project={localizeProject(p, lang)}
               index={i}
-              large={i === 0 || i === featuredProjects.length - 1}
+              large={i === featuredProjects.length - 1}
             />
           ))}
         </div>
         <div className="mt-10">
-          <Link to="/projects" className="inline-flex items-center gap-2 font-medium text-accent hover:gap-3 transition-all">
+          <Link to="/projects" className="inline-flex min-h-11 items-center gap-2 font-medium text-accent hover:gap-3 transition-all">
             {t('featured.viewAll')} <ArrowUpRight size={18} />
           </Link>
         </div>
       </section>
 
       {/* SKILLS PREVIEW */}
-      <section className="mx-auto max-w-6xl px-5 py-24">
+      <section className="mx-auto max-w-6xl px-5 py-12 md:py-24">
+        <div className="glass-text rounded-3xl p-6 md:p-12">
         <SectionTitle kicker={t('skillsPreview.kicker')}>{t('skillsPreview.title')}</SectionTitle>
         {/* Two groups rather than "the first six", so reordering the data cannot change
             what the front page shows. The rest are one click away. */}
         <SkillGroups only={['languages', 'infra']} />
         <div className="mt-10">
-          <Link to="/skills" className="inline-flex items-center gap-2 font-medium text-accent hover:gap-3 transition-all">
+          <Link to="/skills" className="inline-flex min-h-11 items-center gap-2 font-medium text-accent hover:gap-3 transition-all">
             {t('skillsPreview.viewAll')} <ArrowUpRight size={18} />
           </Link>
+        </div>
         </div>
       </section>
 
       {/* CONTACT */}
-      <section id="contact" className="mx-auto max-w-6xl px-5 py-24">
-        <div className="glass-text grid gap-10 rounded-3xl p-8 md:grid-cols-2 md:p-12">
+      <section id="contact" className="mx-auto max-w-6xl px-5 py-12 md:py-24">
+        <div className="glass-text grid gap-10 rounded-3xl p-6 md:grid-cols-2 md:p-12">
           <div>
             <SectionTitle kicker={t('contact.kicker')}>{t('contact.title')}</SectionTitle>
             <p className="text-cool">{t('contact.text')}</p>

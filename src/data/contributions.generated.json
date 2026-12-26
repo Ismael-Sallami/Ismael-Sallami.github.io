@@ -3,15 +3,8 @@
     "owner": "openMF",
     "repo": "mifos-gazelle",
     "lang": "Shell",
-    "prs": 21,
-    "commits": 46
-  },
-  {
-    "owner": "SokraKids",
-    "repo": "sokrakids-landing",
-    "lang": "TypeScript",
-    "prs": 5,
-    "commits": 11
+    "prs": 22,
+    "commits": 51
   },
   {
     "owner": "openMF",
@@ -26,12 +19,5 @@
     "lang": "Java",
     "prs": 2,
     "commits": 2
-  },
-  {
-    "owner": "cBioPortal",
-    "repo": "cbioportal-frontend",
-    "lang": "TypeScript",
-    "prs": 1,
-    "commits": 1
   }
 ]

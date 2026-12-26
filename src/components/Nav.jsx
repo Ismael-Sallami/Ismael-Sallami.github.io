@@ -18,7 +18,7 @@ function LangToggle({ className = '' }) {
           key={code}
           onClick={() => setLang(code)}
           aria-pressed={lang === code}
-          className={`rounded-full px-3 py-1 uppercase transition-colors ${
+          className={`min-h-10 min-w-11 rounded-full px-3 py-1 uppercase md:min-h-0 md:min-w-0 transition-colors ${
             lang === code ? 'bg-accent text-void' : 'text-cool hover:text-ivory'
           }`}
         >
@@ -223,7 +223,7 @@ export default function Nav() {
 
         <div className="flex items-center gap-3 md:hidden">
           <LangToggle />
-          <button className="text-ivory" aria-label="Menu" onClick={() => setOpen((v) => !v)}>
+          <button className="-mr-2.5 grid h-11 w-11 place-items-center text-ivory" aria-label="Menu" aria-expanded={open} onClick={() => setOpen((v) => !v)}>
             {open ? <X /> : <Menu />}
           </button>
         </div>
@@ -246,7 +246,7 @@ export default function Nav() {
             ))}
             <li className="px-6 py-4">
               <p className="mb-3 text-xs font-semibold uppercase tracking-[0.18em] text-cool">
-                {t('nav.cvMenu')}
+                {t('nav.cv')}
               </p>
               <ul className="space-y-2">
                 {cvItems(lang, t).map((f) => {

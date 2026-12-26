@@ -14,7 +14,7 @@ import eco from '../../assets/images/eco.jpg'
 import scdCluster from '../../assets/images/scd_concurrency_mpi.jpg'
 import threePartition from '../../assets/images/three_partition_np.jpg'
 import algorithmsPatterns from '../../assets/images/algorithms_patterns.svg'
-import financeManager from '../../assets/images/finance_manager.svg'
+import financeManager from '../../assets/images/cover_finance.webp'
 import ddsi from '../../assets/images/ddsi.svg'
 import pdfToMd from '../../assets/images/pdf_to_md.svg'
 import personalSite from '../../assets/images/personal_site.svg'
@@ -28,15 +28,23 @@ import algorithmDesign from '../../assets/images/algorithm_design.svg'
 import projectDefault from '../../assets/images/project-default.svg'
 import asusTufA15 from '../../assets/images/asus_tuf_a15.png'
 import gamingHeadset3d from '../../assets/images/gaming_headset_3d.png'
-import pulevaHealth from '../../assets/images/puleva_health.jpg'
+import pulevaHealth from '../../assets/images/cover_puleva.webp'
 import murmurImg from '../../assets/images/murmur.svg'
 import diffcheckerImg from '../../assets/images/diffchecker.svg'
 import gittomdImg from '../../assets/images/gittomd.svg'
-import agentDesktopImg from '../../assets/images/agent_desktop.svg'
+import agentDesktopImg from '../../assets/images/cover_agent_desktop.webp'
 import podVanguardImg from '../../assets/images/pod_vanguard.svg'
 import gitVanguardImg from '../../assets/images/git_vanguard.svg'
 
+import agentopImg from '../../assets/images/cover_agentop.webp'
+import interviewStudioImg from '../../assets/images/interview_studio.svg'
+import germanSuiteImg from '../../assets/images/cover_german.webp'
+import frenchSuiteImg from '../../assets/images/cover_french.webp'
+import englishSuiteImg from '../../assets/images/cover_english_c1.webp'
+import opencostStudyImg from '../../assets/images/opencost_gpu_sampling_study.svg'
+
 import generated from './projects.generated.json'
+import areas from './project-areas.json'
 
 // Covers drawn by scripts/render-covers.mjs for repositories that have no card here and
 // no image uploaded to GitHub. Eager, because the grid shows them all at once.
@@ -46,12 +54,100 @@ const covers = import.meta.glob('./project-images/*.svg', {
 
 export const projects = [
   {
+    title: 'Puleva Health',
+    desc: 'Propuesta ganadora del Hackathon UGR × Lactalis Puleva 2026. Plataforma web interactiva con renderizado 3D de monodosis en Three.js, simulación de fluidos lácteos, spot audiovisual de 67 segundos programado con Remotion y recorrido interactivo por las rutinas del consumidor.',
+    tag: 'Three.js · React · Remotion',
+    url: 'https://github.com/Ismael-Sallami/puleva-health',
+    img: pulevaHealth,
+    featured: true,
+    short: 'Propuesta ganadora del hackathon UGR × Lactalis Puleva, hecha en equipo: una gama de salud en monodosis, contada con una web en 3D y un spot programado.',
+    badge: '1.er premio',
+    en: {
+      title: 'Puleva Health',
+      desc: 'Winning innovation proposal for the UGR × Lactalis Puleva 2026 Hackathon. Interactive web platform featuring Three.js 3D single-dose packaging, fluid simulation, a 67-second programmatic video spot built with Remotion, and an interactive daily routine walkthrough.',
+      tag: 'Three.js · React · Remotion',
+      short: 'Winning team proposal at the UGR × Lactalis Puleva hackathon: a range of single-dose health drinks, told through a 3D site and a video ad written in code.',
+      badge: '1st prize',
+    },
+  },
+  {
+    title: 'Agent Desktop para Linux',
+    desc: 'Entorno de escritorio Linux aislado para agentes de IA con pantalla privada Xephyr, sesión D-Bus restringida, motor propio de accesibilidad AT-SPI (snapshot, click, type, select, wait sobre GTK 3/4, Qt, Chrome y Electron), cursor de agente visible con etiquetas de intención, transferencia segura al usuario para 2FA/captchas y grabación en MP4. Disponible como skill, plugin de Claude Code y edición Pro en Agensi.',
+    tag: 'Python · Linux · AI Agents',
+    url: 'https://github.com/Ismael-Sallami/agent-desktop-linux-cursor',
+    img: agentDesktopImg,
+    featured: true,
+    short: 'Un escritorio aparte para los agentes de IA. Abren programas, hacen clic y escriben sin tocar tu ratón, y te avisan cuando hace falta una persona.',
+    en: {
+      title: 'Agent Desktop for Linux',
+      desc: 'Isolated Linux desktop environment for AI agents featuring a private Xephyr display, restricted D-Bus session, built-in AT-SPI accessibility engine (snapshot, click, type, select, wait across GTK 3/4, Qt, Chrome, and Electron), visible agent cursor with intent labels, user hand-off for 2FA/captchas, and MP4 session recording. Available as an agent skill, Claude Code plugin, and Pro edition on Agensi.',
+      tag: 'Python · Linux · AI Agents',
+      short: 'A separate desktop for AI agents. They open programs, click and type without touching your mouse, and call you when a person is needed.',
+    },
+  },
+  {
+    title: 'Personal Finance Manager',
+    desc: 'Servicio de finanzas autoalojado: importa extractos de varios brókeres, calcula rentabilidad en aritmética decimal, agrega los informes y expone un bot de Telegram. FastAPI y PostgreSQL.',
+    tag: 'Full-stack',
+    url: 'https://github.com/Ismael-Sallami/personal-finance-manager',
+    img: financeManager,
+    featured: true,
+    short: 'Todo tu dinero en un sitio y en tu propio servidor: cuentas, gastos e inversiones de varios brókeres, con un bot de Telegram.',
+    en: {
+      title: 'Personal Finance Manager',
+      desc: 'Self-hosted finance service: imports statements from several brokers, computes returns in decimal arithmetic, aggregates the reports and exposes a Telegram bot. FastAPI and PostgreSQL.',
+      tag: 'Full-stack',
+      short: 'All your money in one place, on your own server: accounts, spending and investments from several brokers, with a Telegram bot.',
+    },
+  },
+  {
+    title: 'Optimización de carteras',
+    desc: 'Dieciséis algoritmos de optimización sobre el mismo problema de cartera, del greedy y la búsqueda local al enfriamiento simulado, genéticos, meméticos y evolución diferencial. Cada uno se mide con repeticiones y desviación típica, no con una sola ejecución.',
+    tag: 'Metaheurística',
+    url: 'https://github.com/Ismael-Sallami/metaheuristics',
+    img: mhPractices,
+    featured: true,
+    short: 'Dieciséis algoritmos compiten por repartir la misma cartera. Cada uno se mide con varias repeticiones, no con su mejor día.',
+    en: {
+      title: 'Portfolio optimisation',
+      desc: 'Sixteen optimisation algorithms on one portfolio problem, from greedy and local search to simulated annealing, genetic, memetic and differential evolution. Each is measured over repeated runs with a standard deviation, not a single run.',
+      tag: 'Metaheuristics',
+      short: 'Sixteen algorithms compete to split the same portfolio. Each is measured over repeated runs, not on its best day.',
+    },
+  },
+  {
+    title: 'English C1 Suite',
+    desc: 'Simulador de examen de inglés C1 para Trinity ISE Digital y Aptis ESOL, en el navegador y sin registro. Proyecto independiente, no oficial.',
+    tag: 'Web · Idiomas',
+    url: 'https://github.com/Ismael-Sallami/english-c1-suite',
+    img: englishSuiteImg,
+    featured: true,
+    short: 'Simulador del examen de inglés C1 con reloj, audios y corrección. Gratis y sin registro, desde el navegador.',
+    en: {
+      title: 'English C1 Suite',
+      desc: 'A C1 English exam simulator for Trinity ISE Digital and Aptis ESOL, in the browser and with no sign-up. Independent, not official.',
+      tag: 'Web · Languages',
+      short: 'A C1 English exam simulator with a clock, audio and marking. Free and with no sign-up, in the browser.',
+    },
+  },
+  {
+    title: 'agentop · Monitor de agentes de IA',
+    desc: 'Panel de terminal en Rust, al estilo de btop, para agentes de programación como Claude, Copilot o Codex: cuotas, ritmo de consumo y procesos en marcha con su CPU y memoria. Lee ficheros locales y no envía telemetría.',
+    tag: 'Rust · TUI · AI Agents',
+    url: 'https://github.com/Ismael-Sallami/agentop',
+    img: agentopImg,
+    en: {
+      title: 'agentop · Monitor for AI agents',
+      desc: 'A btop-style terminal dashboard in Rust for coding agents such as Claude, Copilot and Codex: quotas, usage pace and live processes with their CPU and memory. It reads local files and sends no telemetry.',
+      tag: 'Rust · TUI · AI Agents',
+    },
+  },
+  {
     title: 'ASUS TUF A15 · Despiece 3D e inventario Knolling',
     desc: 'Desmontaje interactivo en 3D del ASUS TUF Gaming A15 (FA507) construido con Three.js, React 18 y TypeScript. Descomposición paramétrica de 16 subsistemas modulares desde el chasis sellado (0%), pasando por la apertura mecánica por capas explicada en vivo (1–65%), hasta una cuadrícula ortonormalizada Knolling 4 × 4 (100%) con ficha técnica bajo cada pieza y explorador 3D de placa base con 8 bloques funcionales.',
     tag: '3D · WebGL · Three.js',
     url: 'https://github.com/Ismael-Sallami/asus-tuf-a15-3d',
     img: asusTufA15,
-    featured: true,
     en: {
       title: 'ASUS TUF A15 · 3D Teardown & Knolling Explorer',
       desc: 'Interactive 3D hardware teardown and knolling inventory for the ASUS TUF Gaming A15 (FA507) built with Three.js, React 18, and TypeScript. Decomposes 16 modular subsystems from a flush sealed chassis (0%), through layered mechanical extraction with live explanations (1–65%), into an orthonormalized 4 × 4 Knolling Grid (100%) with component explanations and an 8-block 3D Logic Board explorer.',
@@ -59,16 +155,39 @@ export const projects = [
     },
   },
   {
-    title: 'Agent Desktop for Linux (adc) · Escritorio aislado para IA',
-    desc: 'Entorno de escritorio Linux aislado para agentes de IA con pantalla privada Xephyr, sesión D-Bus restringida, motor propio de accesibilidad AT-SPI (snapshot, click, type, select, wait sobre GTK 3/4, Qt, Chrome y Electron), cursor de agente visible con etiquetas de intención, transferencia segura al usuario para 2FA/captchas y grabación en MP4. Disponible como skill, plugin de Claude Code y edición Pro en Agensi.',
-    tag: 'Python · Linux · AI Agents',
-    url: 'https://github.com/Ismael-Sallami/agent-desktop-linux-cursor',
-    img: agentDesktopImg,
-    featured: true,
+    title: 'Laboratorio de infraestructura con Ansible',
+    desc: 'Aprovisionamiento de un laboratorio Rocky Linux: playbooks que crean usuarios y servidores web, Prometheus y Grafana midiéndolos, y un plan de JMeter que los somete a carga. Las claves no viven en el repositorio, las genera un script.',
+    tag: 'DevOps · Ansible',
+    url: 'https://github.com/Ismael-Sallami/ansible-infra-lab',
+    img: ansibleLab,
     en: {
-      title: 'Agent Desktop for Linux (adc) · Isolated AI Desktop',
-      desc: 'Isolated Linux desktop environment for AI agents featuring a private Xephyr display, restricted D-Bus session, built-in AT-SPI accessibility engine (snapshot, click, type, select, wait across GTK 3/4, Qt, Chrome, and Electron), visible agent cursor with intent labels, user hand-off for 2FA/captchas, and MP4 session recording. Available as an agent skill, Claude Code plugin, and Pro edition on Agensi.',
-      tag: 'Python · Linux · AI Agents',
+      title: 'Infrastructure lab with Ansible',
+      desc: 'Provisioning of a small Rocky Linux lab: playbooks that create users and web servers, Prometheus and Grafana measuring them, and a JMeter plan that puts them under load. The keys do not live in the repository, a script generates them.',
+      tag: 'DevOps · Ansible',
+    },
+  },
+  {
+    title: 'Muestreo de GPU en OpenCost · Estudio',
+    desc: 'Estudio reproducible sobre cuánta información se pierde al resumir el uso de una GPU cada diez minutos, con series sintéticas y trazas públicas de inferencia de LLM. Hecho para una propuesta abierta de OpenCost.',
+    tag: 'GPU · Python · Investigación',
+    url: 'https://github.com/Ismael-Sallami/opencost-gpu-sampling-study',
+    img: opencostStudyImg,
+    en: {
+      title: 'GPU sampling in OpenCost · Study',
+      desc: 'A reproducible study of how much is lost when GPU usage is summarised every ten minutes, using synthetic series and public LLM inference traces. Made for an open OpenCost proposal.',
+      tag: 'GPU · Python · Research',
+    },
+  },
+  {
+    title: 'Interview Studio · Entrevistas técnicas en local',
+    desc: 'Simulador de entrevistas técnicas que corre en tu ordenador: problemas que se compilan y ejecutan en seis lenguajes, simulacros con reloj y un entrevistador opcional con voz, sin cuentas ni servidor externo.',
+    tag: 'Python · TypeScript · IA',
+    url: 'https://github.com/Ismael-Sallami/interview-studio',
+    img: interviewStudioImg,
+    en: {
+      title: 'Interview Studio · Local technical interviews',
+      desc: 'A technical interview simulator that runs on your own machine: problems compiled and executed in six languages, timed mock interviews and an optional voice interviewer, with no accounts and no external server.',
+      tag: 'Python · TypeScript · AI',
     },
   },
   {
@@ -101,23 +220,10 @@ export const projects = [
     tag: '3D · WebGL · Audio API',
     url: 'https://github.com/Ismael-Sallami/gaming-headset-3d',
     img: gamingHeadset3d,
-    featured: true,
     en: {
       title: 'AETHER NOVA PRO · 3D Acoustic Telemetry Lab',
       desc: 'Interactive 3D acoustic engineering lab for 90mm planar magnetic headphones. Parametric assembly with 7 strata and 28 decoupled components, cinematic scroll-linked explosion via GSAP ScrollTrigger, real-time holographic acoustic wavefront propagation, PBR/Wireframe/X-Ray inspection modes, and live Web Audio API FFT analyzer.',
       tag: '3D · WebGL · Audio API',
-    },
-  },
-  {
-    title: 'Puleva Health · Salud líquida en 3D',
-    desc: 'Propuesta ganadora del Hackathon UGR × Lactalis Puleva 2026. Plataforma web interactiva con renderizado 3D de monodosis en Three.js, simulación de fluidos lácteos, spot audiovisual de 67 segundos programado con Remotion y recorrido interactivo por las rutinas del consumidor.',
-    tag: 'Three.js · React · Remotion',
-    url: 'https://github.com/Ismael-Sallami/puleva-health',
-    img: pulevaHealth,
-    en: {
-      title: 'Puleva Health · 3D Liquid Nutrition',
-      desc: 'Winning innovation proposal for the UGR × Lactalis Puleva 2026 Hackathon. Interactive web platform featuring Three.js 3D single-dose packaging, fluid simulation, a 67-second programmatic video spot built with Remotion, and an interactive daily routine walkthrough.',
-      tag: 'Three.js · React · Remotion',
     },
   },
   {
@@ -157,42 +263,15 @@ export const projects = [
     },
   },
   {
-    title: 'Laboratorio de infraestructura con Ansible',
-    desc: 'Aprovisionamiento de un laboratorio Rocky Linux: playbooks que crean usuarios y servidores web, Prometheus y Grafana midiéndolos, y un plan de JMeter que los somete a carga. Las claves no viven en el repositorio, las genera un script.',
-    tag: 'DevOps · Ansible',
-    url: 'https://github.com/Ismael-Sallami/ansible-infra-lab',
-    img: ansibleLab,
-    featured: true,
-    en: {
-      title: 'Infrastructure lab with Ansible',
-      desc: 'Provisioning of a small Rocky Linux lab: playbooks that create users and web servers, Prometheus and Grafana measuring them, and a JMeter plan that puts them under load. The keys do not live in the repository, a script generates them.',
-      tag: 'DevOps · Ansible',
-    },
-  },
-  {
     title: 'Algorithms and Patterns',
     desc: 'Casi 200 implementaciones organizadas por patrón. Más de 140 son extractos de mi trabajo previo, cada uno con enlace al fichero y las líneas de las que sale; el resto están escritas para el repositorio y se verifican solas al compilar.',
     tag: 'Algoritmos · C++',
     url: 'https://github.com/Ismael-Sallami/algorithms-and-patterns',
     img: algorithmsPatterns,
-    featured: true,
     en: {
       title: 'Algorithms and Patterns',
       desc: 'Almost 200 implementations organised by pattern. Over 140 are extracts from my earlier work, each linking to the file and lines it came from; the rest were written for the repository and verify themselves when compiled.',
       tag: 'Algorithms · C++',
-    },
-  },
-  {
-    title: 'Personal Finance Manager',
-    desc: 'Servicio de finanzas autoalojado: importa extractos de varios brókeres, calcula rentabilidad en aritmética decimal, agrega los informes y expone un bot de Telegram. FastAPI y PostgreSQL.',
-    tag: 'Full-stack',
-    url: 'https://github.com/Ismael-Sallami/personal-finance-manager',
-    img: financeManager,
-    featured: true,
-    en: {
-      title: 'Personal Finance Manager',
-      desc: 'Self-hosted finance service: imports statements from several brokers, computes returns in decimal arithmetic, aggregates the reports and exposes a Telegram bot. FastAPI and PostgreSQL.',
-      tag: 'Full-stack',
     },
   },
   {
@@ -268,19 +347,6 @@ export const projects = [
     },
   },
   {
-    title: 'Metaheurísticas · optimización de cartera',
-    desc: 'Dieciséis algoritmos de optimización sobre el mismo problema de cartera, del greedy y la búsqueda local al enfriamiento simulado, genéticos, meméticos y evolución diferencial. Cada uno se mide con repeticiones y desviación típica, no con una sola ejecución.',
-    tag: 'Metaheurística',
-    url: 'https://github.com/Ismael-Sallami/metaheuristics',
-    img: mhPractices,
-    featured: true,
-    en: {
-      title: 'Metaheuristics · portfolio optimisation',
-      desc: 'Sixteen optimisation algorithms on one portfolio problem, from greedy and local search to simulated annealing, genetic, memetic and differential evolution. Each is measured over repeated runs with a standard deviation, not a single run.',
-      tag: 'Metaheuristics',
-    },
-  },
-  {
     title: '3-Partition · Demostración NP-completo',
     desc: 'Prueba formal en LaTeX (16 páginas) de la NP-completitud fuerte del problema 3-Partition, reproduciendo la cadena de reducción de Garey & Johnson.',
     tag: 'Complejidad',
@@ -346,7 +412,6 @@ export const projects = [
     tag: 'IA · C++',
     url: 'https://github.com/Ismael-Sallami/rescue-agents',
     img: agente,
-    featured: true,
     en: {
       title: 'Reactive and Deliberative Agents',
       desc: 'Agents exploring a map they do not know. With no map to plan over they act on rules; once there is one they plan with Dijkstra over a weighted grid with composite state, and with A* using a Manhattan heuristic. Projecting the sensor reading onto the global map is what joins the two layers.',
@@ -359,7 +424,6 @@ export const projects = [
     tag: 'Java · Ruby',
     url: 'https://github.com/Ismael-Sallami/irrgarten',
     img: irgarten,
-    featured: true,
     en: {
       title: 'Irrgarten',
       desc: 'A monster game built in Java and Ruby as an OOP project.',
@@ -486,12 +550,36 @@ export const projects = [
       tag: 'Learning',
     },
   },
+  {
+    title: 'German Suite',
+    desc: 'Alemán de cero a B1 con vídeos, gramática, tarjetas de repaso espaciado y simulacros con el formato del Goethe-Zertifikat. Gratis y sin registro.',
+    tag: 'Web · Idiomas',
+    url: 'https://github.com/Ismael-Sallami/german-suite',
+    img: germanSuiteImg,
+    en: {
+      title: 'German Suite',
+      desc: 'German from zero to B1 with videos, grammar, spaced repetition cards and mock exams in the Goethe-Zertifikat format. Free, with no sign-up.',
+      tag: 'Web · Languages',
+    },
+  },
+  {
+    title: 'French Suite',
+    desc: 'Francés de cero a B1 con vídeos, gramática, tarjetas de repaso espaciado y simulacros con el formato del DELF. Gratis y sin registro.',
+    tag: 'Web · Idiomas',
+    url: 'https://github.com/Ismael-Sallami/french-suite',
+    img: frenchSuiteImg,
+    en: {
+      title: 'French Suite',
+      desc: 'French from zero to B1 with videos, grammar, spaced repetition cards and mock exams in the DELF format. Free, with no sign-up.',
+      tag: 'Web · Languages',
+    },
+  },
 ]
 
 // Returns the project view for the active language (falls back to ES fields).
 export function localizeProject(p, lang) {
   if (lang === 'en' && p.en) {
-    return { ...p, title: p.en.title, desc: p.en.desc, tag: p.en.tag }
+    return { ...p, ...p.en }
   }
   return p
 }
@@ -570,6 +658,10 @@ function buildRecognition(g, manualRec) {
   }
 }
 
+// The address set as the repository's website on GitHub. This site has one too, and a
+// demo button leading to the page it sits on would be silly.
+const demoOf = (g) => (g?.homepage && g.slug !== 'ismael-sallami.github.io' ? g.homepage : null)
+
 function fromGenerated(g) {
   const recognition = buildRecognition(g, null)
   return {
@@ -587,6 +679,7 @@ function fromGenerated(g) {
     language: g.language,
     pushedAt: g.pushedAt,
     topics: g.topics,
+    demo: demoOf(g),
     ...(recognition ? { recognition } : {}),
     // The card text is GitHub's own description, which is written in English. Saying so
     // lets the page label it instead of passing it off as a translation.
@@ -614,19 +707,27 @@ export function mergeProjects() {
       language: g?.language ?? null,
       pushedAt: g?.pushedAt ?? null,
       topics: g?.topics ?? [],
+      demo: demoOf(g),
       desc: pick(p.desc, g?.description ?? ''),
       ...(recognition ? { recognition } : {}),
       autoGenerated: false,
     })
   }
 
-  // Appended rather than merged in place, so the six featured cards keep the positions
-  // the grid was laid out around and no wide card lands on an odd column.
+  // Appended rather than merged in place, so the featured cards stay at the top.
   for (const g of generated) {
     if (!seen.has(keyOf(g.url))) merged.push(fromGenerated(g))
   }
 
   return merged
+}
+
+// The filter on /projects. Each repository is filed by hand in project-areas.json; one the
+// sync brings in on its own lands in "tools" until somebody files it.
+export const AREAS = ['ai', 'systems', 'web', 'algorithms', 'data', 'tools']
+
+export function areaOf(p) {
+  return areas[keyOf(p.url).split('/').pop()] ?? 'tools'
 }
 
 const allProjects = mergeProjects()

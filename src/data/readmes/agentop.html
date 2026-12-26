@@ -1,0 +1,216 @@
+<p align="center" dir="auto">
+  <samp>
+  ▄▀▀▄ ▄▀▀▀ █▀▀▀ █▄ █ ▀█▀ ▄▀▀▄ █▀▀▄<br>
+  █▄▄█ █ ▀█ █▀▀  █ ▀█  █  █  █ █▄▄▀<br>
+  █  █ ▀▄▄▀ █▄▄▄ █  █  █  ▀▄▄▀ █
+  </samp>
+</p>
+<p align="center" dir="auto">btop for your AI coding agents — Claude, Copilot, Codex, Antigravity, OpenCode, Gemini</p>
+<p align="center" dir="auto">
+  <a target="_blank" rel="noopener noreferrer" href="https://github.com/Ismael-Sallami/agentop/actions/workflows/ci.yml"><img loading="lazy" decoding="async" alt="CI" src="https://github.com/Ismael-Sallami/agentop/actions/workflows/ci.yml/badge.svg" style="max-width: 100%;"></a>
+  <a target="_blank" rel="noopener noreferrer" href="https://github.com/Ismael-Sallami/agentop/releases"><img loading="lazy" decoding="async" alt="Release" src="https://camo.githubusercontent.com/1954f8fbe771ae26121941067e203f39a33a7d0a057c28d20a5ab947e487a851/68747470733a2f2f696d672e736869656c64732e696f2f6769746875622f762f72656c656173652f49736d61656c2d53616c6c616d692f6167656e746f70" data-canonical-src="https://img.shields.io/github/v/release/Ismael-Sallami/agentop" style="max-width: 100%;"></a>
+  <a target="_blank" rel="noopener noreferrer" href="https://github.com/Ismael-Sallami/agentop/blob/main/LICENSE"><img loading="lazy" decoding="async" alt="MIT license" src="https://camo.githubusercontent.com/3f66e5c1e948d61ed1824c4de00ca0cfdf12d13a6e274045433807519130c96e/68747470733a2f2f696d672e736869656c64732e696f2f62616467652f6c6963656e73652d4d49542d626c75652e737667" data-canonical-src="https://img.shields.io/badge/license-MIT-blue.svg" style="max-width: 100%;"></a>
+  <a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/a4260061108f2147d9e9dea921d5c77e1057cc6f176ade065b97921889d9028e/68747470733a2f2f696d672e736869656c64732e696f2f62616467652f527573742d323032312d6f72616e67652e737667"><img loading="lazy" decoding="async" alt="Rust 2021" src="https://camo.githubusercontent.com/a4260061108f2147d9e9dea921d5c77e1057cc6f176ade065b97921889d9028e/68747470733a2f2f696d672e736869656c64732e696f2f62616467652f527573742d323032312d6f72616e67652e737667" data-canonical-src="https://img.shields.io/badge/Rust-2021-orange.svg" style="max-width: 100%;"></a>
+  <a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/77aaf647c636d3498c581d7301e98c8d58981abbf8a9cbe45e15f5b9200e7880/68747470733a2f2f696d672e736869656c64732e696f2f62616467652f706c6174666f726d2d4c696e75782d3663382e737667"><img loading="lazy" decoding="async" alt="Linux" src="https://camo.githubusercontent.com/77aaf647c636d3498c581d7301e98c8d58981abbf8a9cbe45e15f5b9200e7880/68747470733a2f2f696d672e736869656c64732e696f2f62616467652f706c6174666f726d2d4c696e75782d3663382e737667" data-canonical-src="https://img.shields.io/badge/platform-Linux-6c8.svg" style="max-width: 100%;"></a>
+</p>
+<p align="center" dir="auto">
+  <a target="_blank" rel="noopener noreferrer" href="https://github.com/Ismael-Sallami/agentop/blob/main/docs/hero.gif"><img loading="lazy" decoding="async" src="https://raw.githubusercontent.com/Ismael-Sallami/agentop/main/docs/hero.gif" alt="agentop dashboard with quota tanks, pace advice, and running demo processes" width="100%" data-animated-image="" style="max-width: 100%;"></a>
+</p>
+<h2 dir="auto" id="why-agentop">Why agentop?</h2>
+<p dir="auto">See your coding agents at a glance instead of switching between their separate usage screens:</p>
+<ul dir="auto">
+<li><strong>Quota windows:</strong> 5-hour, weekly, and monthly limits when a source provides measured quota data.</li>
+<li><strong>Pace:</strong> see whether your current usage is on track to last until reset, including an explicit <strong>⛔ NO LLEGA</strong> warning.</li>
+<li><strong>Autopilot:</strong> get a recommendation from measured Antigravity Gemini quota, Copilot credits, or a Claude quota window.</li>
+<li><strong>Live processes:</strong> switch to <strong>En vuelo</strong> to inspect matching agent processes, CPU, and memory use.</li>
+<li><strong>Local-first:</strong> <code class="notranslate">agentop</code> reads local files and usage output. It does not send telemetry or run a coding prompt.</li>
+</ul>
+<h2 dir="auto" id="at-a-glance">At a glance</h2>
+<markdown-accessiblity-table><table role="table">
+<thead>
+<tr>
+<th>Themes</th>
+<th>Quota pace</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a target="_blank" rel="noopener noreferrer" href="https://github.com/Ismael-Sallami/agentop/blob/main/docs/themes.gif"><img loading="lazy" decoding="async" src="https://raw.githubusercontent.com/Ismael-Sallami/agentop/main/docs/themes.gif" alt="Mission Control, Synthwave, and Nord themes" data-animated-image="" style="max-width: 100%;"></a></td>
+<td><a target="_blank" rel="noopener noreferrer" href="https://github.com/Ismael-Sallami/agentop/blob/main/docs/pace.gif"><img loading="lazy" decoding="async" src="https://raw.githubusercontent.com/Ismael-Sallami/agentop/main/docs/pace.gif" alt="Quota detail with ideal and actual usage" data-animated-image="" style="max-width: 100%;"></a></td>
+</tr>
+</tbody>
+</table></markdown-accessiblity-table>
+<markdown-accessiblity-table><table role="table">
+<thead>
+<tr>
+<th>One-shot report</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a target="_blank" rel="noopener noreferrer" href="https://github.com/Ismael-Sallami/agentop/blob/main/docs/once.png"><img loading="lazy" decoding="async" src="https://raw.githubusercontent.com/Ismael-Sallami/agentop/main/docs/once.png" alt="Demo one-shot report" style="max-width: 100%;"></a></td>
+<td></td>
+</tr>
+</tbody>
+</table></markdown-accessiblity-table>
+<h2 dir="auto" id="install">Install</h2>
+<h3 dir="auto" id="linux-release-binary">Linux release binary</h3>
+<p dir="auto">The Linux x86_64 release archive contains the <code class="notranslate">agentop</code> executable:</p>
+<div class="highlight highlight-source-shell" dir="auto"><pre class="notranslate">curl -fL -o agentop.tar.gz \
+  https://github.com/Ismael-Sallami/agentop/releases/download/v0.1.0/agentop-v0.1.0-x86_64-unknown-linux-gnu.tar.gz
+tar -xzf agentop.tar.gz
+mkdir -p <span class="pl-s"><span class="pl-pds">"</span><span class="pl-smi">$HOME</span>/.local/bin<span class="pl-pds">"</span></span>
+install -m 755 agentop <span class="pl-s"><span class="pl-pds">"</span><span class="pl-smi">$HOME</span>/.local/bin/agentop<span class="pl-pds">"</span></span></pre></div>
+<h3 dir="auto" id="install-from-git">Install from Git</h3>
+<div class="highlight highlight-source-shell" dir="auto"><pre class="notranslate">cargo install --git https://github.com/Ismael-Sallami/agentop</pre></div>
+<h3 dir="auto" id="build-from-source">Build from source</h3>
+<div class="highlight highlight-source-shell" dir="auto"><pre class="notranslate">git clone https://github.com/Ismael-Sallami/agentop.git
+<span class="pl-c1">cd</span> agentop
+cargo build --release</pre></div>
+<p dir="auto">The executable is written to <code class="notranslate">target/release/agentop</code>.</p>
+<h2 dir="auto" id="usage">Usage</h2>
+<div class="highlight highlight-source-shell" dir="auto"><pre class="notranslate">agentop              <span class="pl-c"><span class="pl-c">#</span> interactive dashboard</span>
+agentop --once       <span class="pl-c"><span class="pl-c">#</span> one-shot terminal report</span>
+agentop --json       <span class="pl-c"><span class="pl-c">#</span> agents, pace, and recommendation as JSON</span>
+agentop --procs      <span class="pl-c"><span class="pl-c">#</span> matching agent processes</span>
+agentop --demo       <span class="pl-c"><span class="pl-c">#</span> interactive dashboard with fixture data</span>
+agentop --demo --once</pre></div>
+<p dir="auto"><code class="notranslate">--demo</code> uses fixture data rather than collecting your local usage. The interactive dashboard opens on the <strong>Hangar</strong> tab.</p>
+<h3 dir="auto" id="keyboard-shortcuts">Keyboard shortcuts</h3>
+<markdown-accessiblity-table><table role="table">
+<thead>
+<tr>
+<th>Key</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code class="notranslate">←</code> / <code class="notranslate">→</code> or <code class="notranslate">h</code> / <code class="notranslate">l</code></td>
+<td>Select an agent</td>
+</tr>
+<tr>
+<td><code class="notranslate">Tab</code></td>
+<td>Switch between Hangar and En vuelo</td>
+</tr>
+<tr>
+<td><code class="notranslate">j</code> / <code class="notranslate">k</code> in En vuelo</td>
+<td>Select a process</td>
+</tr>
+<tr>
+<td><code class="notranslate">1</code>–<code class="notranslate">9</code></td>
+<td>Jump to an agent</td>
+</tr>
+<tr>
+<td><code class="notranslate">Enter</code></td>
+<td>Open the selected agent's detail view</td>
+</tr>
+<tr>
+<td><code class="notranslate">r</code></td>
+<td>Refresh usage data</td>
+</tr>
+<tr>
+<td><code class="notranslate">s</code></td>
+<td>Change sort order</td>
+</tr>
+<tr>
+<td><code class="notranslate">t</code></td>
+<td>Cycle Mission Control, Synthwave, and Nord</td>
+</tr>
+<tr>
+<td><code class="notranslate">?</code></td>
+<td>Show or close help</td>
+</tr>
+<tr>
+<td><code class="notranslate">q</code> / <code class="notranslate">Esc</code></td>
+<td>Quit, or return from a detail view</td>
+</tr>
+</tbody>
+</table></markdown-accessiblity-table>
+<h2 dir="auto" id="supported-sources">Supported sources</h2>
+<p dir="auto">Each collector reports only fields it can read from its source; unavailable quota windows are not inferred.</p>
+<markdown-accessiblity-table><table role="table">
+<thead>
+<tr>
+<th>Agent</th>
+<th>Reads</th>
+<th>Shows</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Claude Code</td>
+<td><code class="notranslate">~/.claude/projects</code> session JSONL; optional <code class="notranslate">~/.cache/claude-usage/latest.json</code> snapshot</td>
+<td>Local token and message totals; 5-hour and weekly windows when the snapshot has them</td>
+</tr>
+<tr>
+<td>Antigravity (<code class="notranslate">agy</code>)</td>
+<td><code class="notranslate">agy --output-format json -p /usage</code></td>
+<td>Gemini and other returned quota windows with reset times</td>
+</tr>
+<tr>
+<td>GitHub Copilot CLI</td>
+<td><code class="notranslate">~/.copilot/logs</code>, <code class="notranslate">session-state</code>, <code class="notranslate">command-history-state.json</code>; configured router job logs</td>
+<td>Measured monthly credits and local token usage</td>
+</tr>
+<tr>
+<td>Codex</td>
+<td><code class="notranslate">~/.codex/sessions</code> JSONL</td>
+<td>Quota windows and token-count events from local sessions</td>
+</tr>
+<tr>
+<td>OpenCode</td>
+<td><code class="notranslate">opencode stats --days 7 --models</code></td>
+<td>Seven-day input/output tokens, messages, cost, and model totals</td>
+</tr>
+<tr>
+<td>Gemini CLI</td>
+<td><code class="notranslate">~/.gemini/tmp</code> logs and chat JSON</td>
+<td>Locally recorded projects, messages, tokens, and last-use information</td>
+</tr>
+<tr>
+<td>Router</td>
+<td>Configured <code class="notranslate">jobs/*/backends.log</code> and <code class="notranslate">cooldown/*</code></td>
+<td>Job totals, backend status, available backends, and cooldowns</td>
+</tr>
+<tr>
+<td>Linux processes</td>
+<td><code class="notranslate">/proc</code>, filtered by configured process names</td>
+<td>PID, task, CPU, memory, uptime, and child-process counts</td>
+</tr>
+</tbody>
+</table></markdown-accessiblity-table>
+<h3 dir="auto" id="configuration">Configuration</h3>
+<p dir="auto">The optional configuration file is <code class="notranslate">~/.config/agentop/config.toml</code>. Start from <a target="_blank" rel="noopener noreferrer" href="https://github.com/Ismael-Sallami/agentop/blob/main/config.example.toml"><code class="notranslate">config.example.toml</code></a> to set source directories, the OpenCode executable (<code class="notranslate">opencode_bin</code>), Copilot's monthly credit limit, router data, or process names. <code class="notranslate">AGENTOP_CONFIG</code> can point to another configuration file.</p>
+<h2 dir="auto" id="how-pace-works">How pace works</h2>
+<p dir="auto">The <strong>rhythm</strong> compares quota used with the fraction of the window that has elapsed:</p>
+<pre lang="text" class="notranslate"><code class="notranslate">rhythm = used_percentage / elapsed_percentage
+average_rate = used_percentage / elapsed_time
+projected_exhaustion = now + (100 - used_percentage) / rate
+</code></pre>
+<p dir="auto">For example, <code class="notranslate">36%</code> used at <code class="notranslate">22%</code> of a monthly window is about <code class="notranslate">1.6×</code> the even pace. The dashboard compares the projected exhaustion time with the reset and marks <strong>NO LLEGA</strong> when the projection is earlier.</p>
+<p dir="auto">For windows of at least one day, the average rate is the default. A recent slope is considered only when history spans at least six hours and at least a quarter of that window; the selected rate is <code class="notranslate">max(average, 0.5 × average + 0.5 × recent)</code>. For a five-hour window, a recent slope needs at least 20 minutes of history. Without enough history, pace uses the average rather than extrapolating a short burst.</p>
+<h2 dir="auto" id="claude-code-slash-command">Claude Code slash command</h2>
+<p dir="auto">Create <code class="notranslate">.claude/commands/agentop.md</code> in your project:</p>
+<div class="highlight highlight-text-md" dir="auto"><pre class="notranslate"><span class="pl-s">---</span>
+<span class="pl-ent">description</span>: <span class="pl-s">Show local agent usage</span>
+<span class="pl-s">---</span>
+!<span class="pl-s">`</span><span class="pl-c1">agentop --once</span><span class="pl-s">`</span></pre></div>
+<p dir="auto">Then run <code class="notranslate">/agentop</code> in Claude Code to print the one-shot report.</p>
+<h2 dir="auto" id="privacy">Privacy</h2>
+<p dir="auto"><code class="notranslate">agentop</code> reads local session files and usage-reporting commands listed above. It does not send agentop telemetry or create coding prompts. Its process view reads Linux process information locally.</p>
+<h2 dir="auto" id="roadmap">Roadmap</h2>
+<ul dir="auto">
+<li>macOS support</li>
+<li>More agent sources</li>
+</ul>
+<h2 dir="auto" id="contributing">Contributing</h2>
+<p dir="auto">Issues and pull requests are welcome. Before opening a pull request, run:</p>
+<div class="highlight highlight-source-shell" dir="auto"><pre class="notranslate">cargo fmt -- --check
+cargo <span class="pl-c1">test</span>
+cargo clippy -- -D warnings</pre></div>
+<h2 dir="auto" id="license">License</h2>
+<p dir="auto">MIT. See <a target="_blank" rel="noopener noreferrer" href="https://github.com/Ismael-Sallami/agentop/blob/main/LICENSE"><code class="notranslate">LICENSE</code></a>.</p>
+<h2 dir="auto" id="en-español">En español</h2>
+<p dir="auto"><code class="notranslate">agentop</code> reúne cuotas, ritmo de consumo y procesos de agentes de programación en una TUI. Consulta solo las fuentes configuradas y no inventa cuotas que no estén medidas. Ejecuta <code class="notranslate">agentop --demo</code> para ver datos de ejemplo.</p>

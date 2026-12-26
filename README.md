@@ -19,25 +19,25 @@ touching.
 
 | File | Holds |
 | --- | --- |
-| `src/data/projects.js` | the 36 projects, with their Spanish and English copy |
+| `src/data/projects.js` | the 42 projects, with their Spanish and English copy |
 | `src/data/contributions.js` | descriptions of the open source work; the numbers come from the API |
-| `src/data/experience.generated.json` | the roles in the Home timeline, written in a Google Sheet |
+| `src/data/experience.json` | the roles in the Home timeline |
 | `src/data/documents.js` | the titles of the CVs and certifications under `docs/` |
-| `src/data/skills.generated.json` | the 30 skills, grouped by what each one is; written in the same sheet |
+| `src/data/skills.json` | the 30 skills, grouped by what each one is |
 | `src/i18n/strings.js` | every other string, in both languages |
 
 A role with an empty end date is still open, which is what draws the hollow dot at
 the end of the timeline. The roles overlap on purpose, so each one prints its own
-date range. The GSoC figure is never typed as a number: the sheet holds `{prs} PRs`
+date range. The Mifos figure is never typed as a number: the file holds `{prs} PRs`
 and the repository it comes from, and the count is read out of
 `contributions.generated.json` when the page renders, so it cannot disagree with the
 contributions table.
 
 How to add a project, a role, a skill or a CV is in [MAINTAINING.md](MAINTAINING.md).
 
-The `featured` flag in `projects.js` picks what the front page shows and which
-cards span two columns. Six are set. Keep them at the top of the array: a wide
-card landing on an odd column leaves a hole in the grid.
+The `featured` flag in `projects.js` picks what the front page shows. Five are set, at the top of the
+array, after the Google Summer of Code card in `src/data/highlight.js`. `src/data/project-areas.json` files each repository under one of the filters
+on the projects page.
 
 ## Figures quoted from other repositories
 
@@ -82,24 +82,26 @@ npm run gen:readme           # rewrites the tables below
 
 ### Featured
 
-- **[ASUS TUF A15 · Despiece 3D e inventario Knolling](https://github.com/Ismael-Sallami/asus-tuf-a15-3d)** — 3D · WebGL · Three.js. Desmontaje interactivo en 3D del ASUS TUF Gaming A15 (FA507) construido con Three.js, React 18 y TypeScript. Descomposición paramétrica de 16 subsistemas modulares desde el chasis sellado (0%), pasando por la apertura mecánica por capas explicada en vivo (1–65%), hasta una cuadrícula ortonormalizada Knolling 4 × 4 (100%) con ficha técnica bajo cada pieza y explorador 3D de placa base con 8 bloques funcionales.
-- **[Agent Desktop for Linux (adc) · Escritorio aislado para IA](https://github.com/Ismael-Sallami/agent-desktop-linux-cursor)** — Python · Linux · AI Agents. Entorno de escritorio Linux aislado para agentes de IA con pantalla privada Xephyr, sesión D-Bus restringida, motor propio de accesibilidad AT-SPI (snapshot, click, type, select, wait sobre GTK 3/4, Qt, Chrome y Electron), cursor de agente visible con etiquetas de intención, transferencia segura al usuario para 2FA/captchas y grabación en MP4. Disponible como skill, plugin de Claude Code y edición Pro en Agensi.
-- **[AETHER NOVA PRO · Telemetría acústica 3D](https://github.com/Ismael-Sallami/gaming-headset-3d)** — 3D · WebGL · Audio API. Inspección de ingeniería acústica en 3D de unos auriculares magnéticos planares de 90 mm. Modelado paramétrico de 7 estratos y 28 piezas, cinemática de despiece sincronizada con GSAP ScrollTrigger, propagación holográfica de frentes de onda en tiempo real, modos PBR/Wireframe/Rayos X y analizador FFT interactivo con Web Audio API.
-- **[Laboratorio de infraestructura con Ansible](https://github.com/Ismael-Sallami/ansible-infra-lab)** — DevOps · Ansible. Aprovisionamiento de un laboratorio Rocky Linux: playbooks que crean usuarios y servidores web, Prometheus y Grafana midiéndolos, y un plan de JMeter que los somete a carga. Las claves no viven en el repositorio, las genera un script.
-- **[Algorithms and Patterns](https://github.com/Ismael-Sallami/algorithms-and-patterns)** — Algoritmos · C++. Casi 200 implementaciones organizadas por patrón. Más de 140 son extractos de mi trabajo previo, cada uno con enlace al fichero y las líneas de las que sale; el resto están escritas para el repositorio y se verifican solas al compilar.
+- **[Puleva Health](https://github.com/Ismael-Sallami/puleva-health)** — Three.js · React · Remotion. Propuesta ganadora del Hackathon UGR × Lactalis Puleva 2026. Plataforma web interactiva con renderizado 3D de monodosis en Three.js, simulación de fluidos lácteos, spot audiovisual de 67 segundos programado con Remotion y recorrido interactivo por las rutinas del consumidor.
+- **[Agent Desktop para Linux](https://github.com/Ismael-Sallami/agent-desktop-linux-cursor)** — Python · Linux · AI Agents. Entorno de escritorio Linux aislado para agentes de IA con pantalla privada Xephyr, sesión D-Bus restringida, motor propio de accesibilidad AT-SPI (snapshot, click, type, select, wait sobre GTK 3/4, Qt, Chrome y Electron), cursor de agente visible con etiquetas de intención, transferencia segura al usuario para 2FA/captchas y grabación en MP4. Disponible como skill, plugin de Claude Code y edición Pro en Agensi.
 - **[Personal Finance Manager](https://github.com/Ismael-Sallami/personal-finance-manager)** — Full-stack. Servicio de finanzas autoalojado: importa extractos de varios brókeres, calcula rentabilidad en aritmética decimal, agrega los informes y expone un bot de Telegram. FastAPI y PostgreSQL.
-- **[Metaheurísticas · optimización de cartera](https://github.com/Ismael-Sallami/metaheuristics)** — Metaheurística. Dieciséis algoritmos de optimización sobre el mismo problema de cartera, del greedy y la búsqueda local al enfriamiento simulado, genéticos, meméticos y evolución diferencial. Cada uno se mide con repeticiones y desviación típica, no con una sola ejecución.
-- **[Agentes reactivos y deliberativos](https://github.com/Ismael-Sallami/rescue-agents)** — IA · C++. Agentes que exploran un mapa que no conocen. Cuando no hay mapa sobre el que planificar actúan por reglas; cuando lo hay, planifican con Dijkstra sobre una rejilla con coste y estado compuesto, y con A* usando distancia Manhattan. La proyección del sensor al mapa global es lo que une las dos capas.
-- **[Irrgarten](https://github.com/Ismael-Sallami/irrgarten)** — Java · Ruby. Juego de monstruos desarrollado en Java y Ruby como proyecto de POO.
+- **[Optimización de carteras](https://github.com/Ismael-Sallami/metaheuristics)** — Metaheurística. Dieciséis algoritmos de optimización sobre el mismo problema de cartera, del greedy y la búsqueda local al enfriamiento simulado, genéticos, meméticos y evolución diferencial. Cada uno se mide con repeticiones y desviación típica, no con una sola ejecución.
+- **[English C1 Suite](https://github.com/Ismael-Sallami/english-c1-suite)** — Web · Idiomas. Simulador de examen de inglés C1 para Trinity ISE Digital y Aptis ESOL, en el navegador y sin registro. Proyecto independiente, no oficial.
 
 ### Everything else
 
+- **[agentop · Monitor de agentes de IA](https://github.com/Ismael-Sallami/agentop)** — Rust · TUI · AI Agents
+- **[ASUS TUF A15 · Despiece 3D e inventario Knolling](https://github.com/Ismael-Sallami/asus-tuf-a15-3d)** — 3D · WebGL · Three.js
+- **[Laboratorio de infraestructura con Ansible](https://github.com/Ismael-Sallami/ansible-infra-lab)** — DevOps · Ansible
+- **[Muestreo de GPU en OpenCost · Estudio](https://github.com/Ismael-Sallami/opencost-gpu-sampling-study)** — GPU · Python · Investigación
+- **[Interview Studio · Entrevistas técnicas en local](https://github.com/Ismael-Sallami/interview-studio)** — Python · TypeScript · IA
 - **[PodVanguard · Centro de mando de contenedores y pods](https://github.com/Ismael-Sallami/pod-vanguard)** — Linux · Contenedores · Web
 - **[GitVanguard · Controlador Git TUI en Rust](https://github.com/Ismael-Sallami/git-vanguard)** — Rust · Git · TUI
-- **[Puleva Health · Salud líquida en 3D](https://github.com/Ismael-Sallami/puleva-health)** — Three.js · React · Remotion
+- **[AETHER NOVA PRO · Telemetría acústica 3D](https://github.com/Ismael-Sallami/gaming-headset-3d)** — 3D · WebGL · Audio API
 - **[Murmur · Transcripción y notas Cornell con MCP](https://github.com/Ismael-Sallami/murmur)** — Python · Whisper · MCP
 - **[Diffchecker · Comparador y fusión en navegador](https://github.com/Ismael-Sallami/diffchecker)** — JavaScript · Algoritmos
 - **[gittomd · Repositorio a Markdown para contexto LLM](https://github.com/Ismael-Sallami/gittomd)** — CLI · Markdown · LLM
+- **[Algorithms and Patterns](https://github.com/Ismael-Sallami/algorithms-and-patterns)** — Algoritmos · C++
 - **[Concurrencia y sistemas distribuidos](https://github.com/Ismael-Sallami/concurrency-mpi)** — C++ · MPI
 - **[Parchís · IA con adversario](https://github.com/Ismael-Sallami/parchis-ai)** — IA · C++
 - **[Sistema de información sobre Oracle](https://github.com/Ismael-Sallami/oracle-dbms-project)** — Oracle · SQL
@@ -111,6 +113,8 @@ npm run gen:readme           # rewrites the tables below
 - **[md2html · Test Generator](https://github.com/Ismael-Sallami/md2html)** — Tooling
 - **[Media Manager](https://github.com/Ismael-Sallami/media-manager)** — App
 - **[TDA · Tratamiento de Imagen](https://github.com/Ismael-Sallami/image-adt)** — C++
+- **[Agentes reactivos y deliberativos](https://github.com/Ismael-Sallami/rescue-agents)** — IA · C++
+- **[Irrgarten](https://github.com/Ismael-Sallami/irrgarten)** — Java · Ruby
 - **[Arch Linux · Dotfiles](https://github.com/Ismael-Sallami/Arch_Configuration)** — Linux
 - **[Técnicas de diseño de algoritmos](https://github.com/Ismael-Sallami/algorithm-design-techniques)** — C++ · Algoritmia
 - **[Air Lines Project](https://github.com/Ismael-Sallami/airline-routes-adt)** — C++
@@ -121,6 +125,8 @@ npm run gen:readme           # rewrites the tables below
 - **[Especificación de un sistema de gestión turística](https://github.com/Ismael-Sallami/software-engineering-practices)** — Ingeniería del software
 - **[NeetCode · problemas resueltos](https://github.com/Ismael-Sallami/neetcode-submissions)** — Algoritmos · C++
 - **[Cursos de 2024](https://github.com/Ismael-Sallami/early-courses)** — Formación
+- **[German Suite](https://github.com/Ismael-Sallami/german-suite)** — Web · Idiomas
+- **[French Suite](https://github.com/Ismael-Sallami/french-suite)** — Web · Idiomas
 
 ## Contributions to open source
 
@@ -130,11 +136,9 @@ filtered to my commits. The numbers come from the API, refreshed weekly.
 
 | Project | Upstream | Language | Merged PRs | My commits |
 | --- | --- | --- | ---: | ---: |
-| [mifos-gazelle](https://github.com/openMF/mifos-gazelle/pulls?q=is%3Apr+author%3AIsmael-Sallami) | openMF | Shell | 21 | 46 |
-| [sokrakids-landing](https://github.com/SokraKids/sokrakids-landing/pulls?q=is%3Apr+author%3AIsmael-Sallami) | SokraKids | TypeScript | 5 | 11 |
+| [mifos-gazelle](https://github.com/openMF/mifos-gazelle/pulls?q=is%3Apr+author%3AIsmael-Sallami) | openMF | Shell | 22 | 51 |
 | [mifos-x-reporting-plugin-birt](https://github.com/openMF/mifos-x-reporting-plugin-birt/pulls?q=is%3Apr+author%3AIsmael-Sallami) | openMF | Java | 2 | 5 |
 | [mifos-reporting-plugin](https://github.com/openMF/mifos-reporting-plugin/pulls?q=is%3Apr+author%3AIsmael-Sallami) | openMF | Java | 2 | 2 |
-| [cbioportal-frontend](https://github.com/cBioPortal/cbioportal-frontend/pulls?q=is%3Apr+author%3AIsmael-Sallami) | cBioPortal | TypeScript | 1 | 1 |
 
 ## Skills
 

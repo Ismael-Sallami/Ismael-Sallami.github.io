@@ -68,7 +68,11 @@ export default function ReadmeView({ slug, url, hasReadme }) {
     )
   }
 
-  const notice = lang === 'es' ? t('project.readmeInEnglish') : ''
+  // Some READMEs are in Spanish, so the language is read off the text: these little words
+  // are everywhere in one language and nowhere in the other.
+  const count = (words) => (state.html?.match(new RegExp(`\\b(${words})\\b`, 'gi')) ?? []).length
+  const written = count('el|los|las|una|para|con|del') > count('the|and|of|with|for|is') ? 'es' : 'en'
+  const notice = written === lang ? '' : t('project.readmeOther')
 
   return (
     <>

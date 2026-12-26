@@ -1,0 +1,59 @@
+<p dir="auto">Simulador de examen de inglés C1 para <strong>Trinity ISE Digital</strong> y <strong>Aptis ESOL General</strong>. Funciona en el navegador, es gratis y no pide registro.</p>
+<blockquote>
+<p dir="auto"><strong>Proyecto independiente y no oficial.</strong> No está afiliado a Trinity College London, al British Council ni a Cambridge University Press &amp; Assessment. Las notas son estimaciones para practicar.</p>
+</blockquote>
+<blockquote>
+<p dir="auto">Disponible en línea en <a target="_blank" rel="noopener noreferrer" href="https://ismael-sallami.github.io/english-c1-suite/" rel="nofollow">ismael-sallami.github.io/english-c1-suite</a> y enlazada desde la sección de herramientas de <a target="_blank" rel="noopener noreferrer" href="https://elblogdeismael.github.io/tools/" rel="nofollow">Recursos GIIADE</a>.</p>
+</blockquote>
+<h2 dir="auto" id="contenido">Contenido</h2>
+<ul dir="auto">
+<li><strong>Simulador Trinity ISE Digital C1</strong> (<code class="notranslate">site/ise-digital/</code>): 8 exámenes completos originales de la ruta C1–C2 en tres grupos, <strong>formato examen</strong> (1 a 3), <strong>práctica adicional</strong> (4 y 5) y <strong>nivel exigente</strong> (6 a 8, C1 alto y C2) (Levelling, Speaking, Listening, Reading y Writing) con la interfaz, los tiempos y la navegación solo hacia delante del examen real; práctica por módulo o tarea suelta; módulo extra de <strong>gramática C1</strong> (18 temas, 180 ejercicios, repaso de fallos) e historial con evolución por destreza. En la web, Writing y Speaking se puntúan con una <strong>autoevaluación por criterios</strong>. En local, <strong>Writing y Speaking los corrige Antigravity (Gemini Hydrogen)</strong> con las <em>rating scales</em> oficiales de Trinity y el Speaking se transcribe con Whisper.</li>
+<li><strong>Simulador Aptis ESOL General C1</strong> (<code class="notranslate">site/aptis/</code>): prueba completa de las 5 destrezas (<code class="notranslate">Grammar &amp; Vocab</code>, <code class="notranslate">Reading</code>, <code class="notranslate">Listening</code> con Web Speech API y límite de 2 reproducciones, <code class="notranslate">Writing</code> con analizador C1 y <code class="notranslate">Speaking</code> con prompts visuales), modo examen cronometrado, flashcards 3D, speed quiz y modal de chuleta C1.</li>
+<li><strong>B1 Preliminary y B2 First</strong> (<code class="notranslate">site/cambridge/</code>): un examen original de cada nivel con el formato de Cambridge (Reading, Use of English, Listening con audio, Writing y Speaking), explicación de cada respuesta, nota estimada en la Cambridge English Scale y una página de recursos B1–B2.</li>
+<li><strong>Corrige con tu propia IA</strong> (<code class="notranslate">site/ia/</code>): guía y prompts para corregir con ChatGPT, Claude, Gemini u otra. El mismo generador (<code class="notranslate">prompt.js</code>) prepara el botón «Copiar prompt» de los simuladores.</li>
+<li><strong>Biblioteca de Writings · Trinity ISE Digital</strong> (<code class="notranslate">site/writing-library/</code>): colección interactiva de modelos C1 y respuestas B2 con errores anotados, de elaboración propia, (<code class="notranslate">Foro</code>, <code class="notranslate">Email</code>, <code class="notranslate">Chat</code>, <code class="notranslate">Essay</code>, <code class="notranslate">Report</code>) con traducción frase a frase, banco de expresiones reutilizables y comparador B2/C1.</li>
+<li><strong>Chuleta de Writing C1 · Trinity ISE Digital</strong> (<code class="notranslate">site/writing-cheatsheet/</code>): hoja esquemática maquetada para impresión en A4 (más su PDF listo para descargar) con esqueletos, inversiones, cleft sentences, conectores, errores típicos de hispanohablantes y checklist final.</li>
+<li><strong>Guías y Banco C1</strong> (<code class="notranslate">site/guides/</code>): visor de apuntes en Markdown con estructura táctica de Aptis C1, banco de preguntas reales y guion editable para el <em>Topic Task</em> de Trinity.</li>
+</ul>
+<h2 dir="auto" id="estructura-del-repositorio">Estructura del repositorio</h2>
+<pre lang="text" class="notranslate"><code class="notranslate">site/
+├── index.html                  # Portada unificada de la suite
+├── ise-digital/                # Simulador Trinity ISE Digital C1 (exámenes, audios, gramática)
+├── aptis/                      # Simulador Aptis ESOL General C1 + imágenes optimizadas
+├── cambridge/                  # Exámenes B1 Preliminary y B2 First, audios y recursos
+├── ia/                         # Guía y prompts para corregir con tu propia IA
+├── kit-final/                  # Repaso de 4 páginas, práctica de memoria y PDF
+├── writing-library/            # Biblioteca de Writings Trinity ISE Digital
+├── writing-cheatsheet/         # Chuleta imprimible en HTML y PDF
+└── guides/                     # Lector Markdown + guías de estudio
+tests/
+├── check-site.mjs              # Enlaces, activos y textos personales
+├── check-exams.mjs             # Estructura y equilibrio de opciones de los exámenes
+└── check-cambridge.mjs         # Preguntas, puntos, huecos y audios de los exámenes B1 y B2
+</code></pre>
+<h2 dir="auto" id="verificación-local">Verificación local</h2>
+<div class="highlight highlight-source-shell" dir="auto"><pre class="notranslate">node tests/check-site.mjs
+node tests/check-exams.mjs
+node tests/check-cambridge.mjs
+python3 -m http.server 8080 -d site</pre></div>
+<h2 dir="auto" id="simulador-ise-digital-en-local-corrección-con-ia">Simulador ISE Digital en local (corrección con IA)</h2>
+<div class="highlight highlight-source-shell" dir="auto"><pre class="notranslate">./start.sh          <span class="pl-c"><span class="pl-c">#</span> abre http://127.0.0.1:8765/ise-digital/</span></pre></div>
+<ul dir="auto">
+<li><code class="notranslate">server/server.py</code>: sirve <code class="notranslate">site/</code> y expone <code class="notranslate">/api/grade</code> (lanza <code class="notranslate">agy -p --model gemini-4-hydrogen-high --json-schema</code> con la rúbrica oficial de Trinity en <code class="notranslate">server/rubrics/</code>, que no se sube al repo: copia ahí los PDFs de rating scales convertidos con <code class="notranslate">pdftotext -layout</code>), <code class="notranslate">/api/transcribe</code> (faster-whisper) y <code class="notranslate">/api/history</code>.</li>
+<li><strong>Herramientas de estudio del simulador:</strong> mapa de progreso con plan diario hasta la fecha que elija cada usuario (<code class="notranslate">#/map</code>), diccionario al pasar el ratón en el Reading de práctica con 730 términos C1 y mazo «Mis palabras» con repaso espaciado y recuerdo activo (<code class="notranslate">#/vocab</code>), preparación y ensayo cronometrado de la charla de Speaking T2 (<code class="notranslate">#/talk</code>), estadísticas por tipo de pregunta en el historial y respuestas modelo C1 de Writing tras cada corrección. El glosario, las etiquetas y los modelos (<code class="notranslate">data/glossary.json</code>, <code class="notranslate">data/tags.json</code>, <code class="notranslate">data/models.json</code>) se generaron con Antigravity y se validaron con scripts.</li>
+<li><code class="notranslate">bump-version.sh</code>: pone la misma versión a CSS, <code class="notranslate">app.js</code> y todos los imports para que el navegador no mezcle archivos de la caché. Ejecútalo antes de cada commit que toque <code class="notranslate">site/ise-digital/js</code> o <code class="notranslate">style.css</code>.</li>
+<li><code class="notranslate">server/gen_audio_cambridge.py</code>: genera los audios de Listening de <code class="notranslate">site/cambridge/</code> con las mismas voces.</li>
+<li><code class="notranslate">server/gen_audio.py</code>: regenera los audios de Listening/Speaking con Kokoro (TTS local). Los MP3 ya van en <code class="notranslate">site/ise-digital/audio/</code>.</li>
+<li>Todo corre con límites de CPU/RAM (2 núcleos, 3 GB) para no congelar el equipo.</li>
+<li>En GitHub Pages el simulador funciona igual, salvo que Writing y Speaking se autoevalúan en lugar de corregirse con IA.</li>
+<li>Formato del contenido: <code class="notranslate">docs/DATA_SCHEMA.md</code>.</li>
+</ul>
+<h3 dir="auto" id="corrector-de-reserva">Corrector de reserva</h3>
+<p dir="auto">Al iniciar una corrección, <code class="notranslate">server/server.py</code> consulta la cuota semanal restante de Antigravity y mantiene <code class="notranslate">agy:gemini-4-hydrogen-high</code> cuando queda al menos el umbral configurado. Si baja del umbral o Antigravity falla por cuota, usa primero GitHub Copilot CLI y, si falla, Claude con Haiku. Todas las opciones reciben el mismo <code class="notranslate">build_prompt(task)</code> y los mismos <code class="notranslate">rubric.txt</code>, <code class="notranslate">task.json</code> y <code class="notranslate">response.txt</code> del trabajo.</p>
+<ul dir="auto">
+<li><code class="notranslate">ISE_GRADER=auto</code> selecciona automáticamente Antigravity o reserva (predeterminado); <code class="notranslate">agy</code>, <code class="notranslate">copilot</code> o <code class="notranslate">haiku</code> fuerzan un corrector.</li>
+<li><code class="notranslate">ISE_AGY_MIN_PCT</code> fija el umbral de cuota semanal para seguir usando Antigravity (predeterminado: <code class="notranslate">10</code>).</li>
+</ul>
+<p dir="auto">La calibración ya está aplicada en el prompt y en los ficheros del job, con las muestras oficiales de Trinity. No añadas instrucciones de severidad nuevas ni cambies el esquema de resultado. Para recalibrar, modifica únicamente las fuentes calibradas y el prompt compartido, y verifica la equivalencia contra las mismas muestras oficiales; el corrector de reserva debe seguir recibiendo exactamente el mismo contenido.</p>
+<p dir="auto">Con Copilot, la nota bruta se pasa a la escala de agy antes de guardarla (<code class="notranslate">COPILOT_TO_AGY</code> en <code class="notranslate">server/server.py</code>, medida recorrigiendo 10 tareas ya corregidas por agy): writing +7 puntos, speaking <code class="notranslate">0,665·nota + 47,4</code>. La nota original queda en <code class="notranslate">graderRawScore</code>. Haiku no está medido y se usa sin ajuste.</p>
+<p dir="auto">Antes de cada corrección la web pregunta el modelo (Automático, Antigravity, Copilot o Claude Haiku), muestra la cuota semanal de Antigravity (<code class="notranslate">/api/quota</code>) y recuerda la última elección. Si eliges uno concreto, se usa ese sin saltar a otro.</p>
