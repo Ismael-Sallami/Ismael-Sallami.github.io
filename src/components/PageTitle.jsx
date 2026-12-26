@@ -6,7 +6,8 @@ import { useI18n } from '../i18n/LanguageContext.jsx'
 // The tab said the same on every page, in both languages. /cv is left alone: it sets its
 // own, because the browser offers it as the name of the PDF.
 export default function PageTitle() {
-  const { pathname } = useLocation()
+  // GitHub Pages can add a trailing slash, as in /projects/.
+  const pathname = useLocation().pathname.replace(/(.)\/+$/, '$1')
   const { t, lang } = useI18n()
 
   useEffect(() => {

@@ -6,7 +6,7 @@
   "description": "Personal portfolio of Ismael Sallami Moreno — React + Vite, organic-futurism design.",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "vite build && node scripts/build-pages.mjs",
     "preview": "vite preview",
     "check:documents": "node scripts/check-documents.mjs",
     "check:numbers": "node scripts/check-numbers.mjs",
