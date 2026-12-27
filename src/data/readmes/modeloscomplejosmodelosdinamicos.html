@@ -91,7 +91,8 @@
 <ol dir="auto">
 <li>Abre una terminal en la raíz del repositorio.</li>
 <li>Ejecuta:
-<div class="highlight highlight-source-shell" dir="auto"><pre class="notranslate">bash Seminario/installers/setup_unix.sh</pre></div>
+<pre lang="bash" class="notranslate"><code class="notranslate">bash Seminario/installers/setup_unix.sh
+</code></pre>
 </li>
 </ol>
 <blockquote>
@@ -103,14 +104,17 @@
 <p dir="auto">Si prefieres usar la terminal paso a paso:</p>
 <ol dir="auto">
 <li><strong>Crear el entorno Conda:</strong>
-<div class="highlight highlight-source-shell" dir="auto"><pre class="notranslate">conda env create -f Seminario/environment_files/environment.yml</pre></div>
+<pre lang="bash" class="notranslate"><code class="notranslate">conda env create -f Seminario/environment_files/environment.yml
+</code></pre>
 </li>
 <li><strong>Activar el entorno:</strong>
-<div class="highlight highlight-source-shell" dir="auto"><pre class="notranslate">conda activate Seminario_EM</pre></div>
+<pre lang="bash" class="notranslate"><code class="notranslate">conda activate Seminario_EM
+</code></pre>
 </li>
 <li><strong>Lanzar la aplicación:</strong><br>
 Es importante ejecutar el comando apuntando al archivo <code class="notranslate">Home.py</code> dentro de la carpeta <code class="notranslate">Seminario</code>.
-<div class="highlight highlight-source-shell" dir="auto"><pre class="notranslate">streamlit run Seminario/Home.py</pre></div>
+<pre lang="bash" class="notranslate"><code class="notranslate">streamlit run Seminario/Home.py
+</code></pre>
 </li>
 </ol>
 <h3 dir="auto" id="c-ejecución-ultra-rápida-con-uv-experimental-moderno">C. Ejecución Ultra-Rápida con <code class="notranslate">uv</code> (Experimental / Moderno)</h3>
@@ -118,35 +122,39 @@ Es importante ejecutar el comando apuntando al archivo <code class="notranslate"
 <ol dir="auto">
 <li>
 <p dir="auto"><strong>Instalar uv</strong> (si no lo tienes):</p>
-<div class="highlight highlight-source-shell" dir="auto"><pre class="notranslate">pip install uv</pre></div>
+<pre lang="bash" class="notranslate"><code class="notranslate">pip install uv
+</code></pre>
 </li>
 <li>
 <p dir="auto"><strong>Configurar y Ejecutar (en segundos):</strong></p>
-<div class="highlight highlight-source-shell" dir="auto"><pre class="notranslate"><span class="pl-c1">cd</span> Seminario
+<pre lang="bash" class="notranslate"><code class="notranslate">cd Seminario
 
-<span class="pl-c"><span class="pl-c">#</span> 1. Crear entorno virtual</span>
+# 1. Crear entorno virtual
 uv venv
 
-<span class="pl-c"><span class="pl-c">#</span> 2. Activar entorno</span>
-<span class="pl-c"><span class="pl-c">#</span> Windows:</span>
-.venv<span class="pl-cce">\S</span>cripts<span class="pl-cce">\a</span>ctivate
-<span class="pl-c"><span class="pl-c">#</span> Linux/Mac:</span>
-<span class="pl-c1">source</span> .venv/bin/activate
+# 2. Activar entorno
+# Windows:
+.venv\Scripts\activate
+# Linux/Mac:
+source .venv/bin/activate
 
-<span class="pl-c"><span class="pl-c">#</span> 3. Instalar dependencias a velocidad luz</span>
+# 3. Instalar dependencias a velocidad luz
 uv pip install -r requirements.txt
 
-<span class="pl-c"><span class="pl-c">#</span> 4. Lanzar</span>
-streamlit run Home.py</pre></div>
+# 4. Lanzar
+streamlit run Home.py
+</code></pre>
 </li>
 </ol>
 <hr>
 <blockquote>
 <p dir="auto">Alternativamente, si ya dispones de las dependencias instaladas (por ejemplo, <code class="notranslate">streamlit</code>, <code class="notranslate">pymc</code>, <code class="notranslate">plotly</code>, etc.), puedes lanzar la aplicación invocando Streamlit como módulo de Python. Nótese que una aplicación Streamlit no se ejecuta con <code class="notranslate">python Home.py</code>, sino a través de Streamlit:</p>
-<div class="highlight highlight-source-shell" dir="auto"><pre class="notranslate">python -m streamlit run Seminario/Home.py</pre></div>
+<pre lang="bash" class="notranslate"><code class="notranslate">python -m streamlit run Seminario/Home.py
+</code></pre>
 <p dir="auto">El motor de cálculo (<code class="notranslate">script.py</code>) sí es un script independiente y puede ejecutarse directamente con Python. Debe lanzarse desde dentro de la carpeta <code class="notranslate">Seminario</code>, ya que utiliza rutas relativas hacia <code class="notranslate">data/</code>:</p>
-<div class="highlight highlight-source-shell" dir="auto"><pre class="notranslate"><span class="pl-c1">cd</span> Seminario
-python3 script.py</pre></div>
+<pre lang="bash" class="notranslate"><code class="notranslate">cd Seminario
+python3 script.py
+</code></pre>
 </blockquote>
 <hr>
 <h2 dir="auto" id="resumen-de-resultados-técnicos">Resumen de Resultados Técnicos</h2>
@@ -162,13 +170,13 @@ python3 script.py</pre></div>
 <tbody>
 <tr>
 <td><strong>Difusión (Física)</strong></td>
-<td><math-renderer class="js-inline-math" style="display: inline-block" data-run-id="7925b06ea03d4a01e39c7ac2513de0cc">$\alpha \approx 0.94$</math-renderer></td>
+<td><math-renderer class="js-inline-math" style="display: inline-block" data-run-id="4919f5cbb8ed9650872195d752dd1dff">$\alpha \approx 0.94$</math-renderer></td>
 <td><strong>8.39</strong></td>
 <td>El exponente cercano a 1 indica <strong>super-difusión</strong>. Los shocks en la prima de riesgo tienen memoria y persisten en el tiempo.</td>
 </tr>
 <tr>
 <td><strong>GARCH (Bayesiano)</strong></td>
-<td><math-renderer class="js-inline-math" style="display: inline-block" data-run-id="7925b06ea03d4a01e39c7ac2513de0cc">$\hat{R} \approx 1.01$</math-renderer></td>
+<td><math-renderer class="js-inline-math" style="display: inline-block" data-run-id="4919f5cbb8ed9650872195d752dd1dff">$\hat{R} \approx 1.01$</math-renderer></td>
 <td>1692.09</td>
 <td>El modelo captura bien los clústeres de volatilidad, pero el alto MSE refleja la dificultad de predecir el ruido diario exacto en crisis.</td>
 </tr>

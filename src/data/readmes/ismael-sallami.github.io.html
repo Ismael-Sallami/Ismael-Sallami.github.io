@@ -18,23 +18,23 @@ touching.</p>
 <tbody>
 <tr>
 <td><code class="notranslate">src/data/projects.js</code></td>
-<td>the 36 projects, with their Spanish and English copy</td>
+<td>the 42 projects, with their Spanish and English copy</td>
 </tr>
 <tr>
 <td><code class="notranslate">src/data/contributions.js</code></td>
 <td>descriptions of the open source work; the numbers come from the API</td>
 </tr>
 <tr>
-<td><code class="notranslate">src/data/experience.generated.json</code></td>
-<td>the roles in the Home timeline, written in a Google Sheet</td>
+<td><code class="notranslate">src/data/experience.json</code></td>
+<td>the roles in the Home timeline</td>
 </tr>
 <tr>
 <td><code class="notranslate">src/data/documents.js</code></td>
 <td>the titles of the CVs and certifications under <code class="notranslate">docs/</code></td>
 </tr>
 <tr>
-<td><code class="notranslate">src/data/skills.generated.json</code></td>
-<td>the 30 skills, grouped by what each one is; written in the same sheet</td>
+<td><code class="notranslate">src/data/skills.json</code></td>
+<td>the 30 skills, grouped by what each one is</td>
 </tr>
 <tr>
 <td><code class="notranslate">src/i18n/strings.js</code></td>
@@ -44,14 +44,14 @@ touching.</p>
 </table></markdown-accessiblity-table>
 <p dir="auto">A role with an empty end date is still open, which is what draws the hollow dot at<br>
 the end of the timeline. The roles overlap on purpose, so each one prints its own<br>
-date range. The GSoC figure is never typed as a number: the sheet holds <code class="notranslate">{prs} PRs</code><br>
+date range. The Mifos figure is never typed as a number: the file holds <code class="notranslate">{prs} PRs</code><br>
 and the repository it comes from, and the count is read out of<br>
 <code class="notranslate">contributions.generated.json</code> when the page renders, so it cannot disagree with the<br>
 contributions table.</p>
 <p dir="auto">How to add a project, a role, a skill or a CV is in <a target="_blank" rel="noopener noreferrer" href="https://github.com/Ismael-Sallami/Ismael-Sallami.github.io/blob/main/MAINTAINING.md">MAINTAINING.md</a>.</p>
-<p dir="auto">The <code class="notranslate">featured</code> flag in <code class="notranslate">projects.js</code> picks what the front page shows and which<br>
-cards span two columns. Six are set. Keep them at the top of the array: a wide<br>
-card landing on an odd column leaves a hole in the grid.</p>
+<p dir="auto">The <code class="notranslate">featured</code> flag in <code class="notranslate">projects.js</code> picks what the front page shows. Five are set, at the top of the<br>
+array, after the Google Summer of Code card in <code class="notranslate">src/data/highlight.js</code>. <code class="notranslate">src/data/project-areas.json</code> files each repository under one of the filters<br>
+on the projects page.</p>
 <h2 dir="auto" id="figures-quoted-from-other-repositories">Figures quoted from other repositories</h2>
 <p dir="auto">Some project descriptions quote a count that lives in another repository: the size<br>
 of the catalogue in <code class="notranslate">algorithms-and-patterns</code>, the page count of the 3-Partition<br>
@@ -81,24 +81,26 @@ npm run gen:readme           <span class="pl-c"><span class="pl-c">#</span> rewr
 <h2 dir="auto" id="projects">Projects</h2>
 <h3 dir="auto" id="featured">Featured</h3>
 <ul dir="auto">
-<li><strong><a target="_blank" rel="noopener noreferrer" href="https://github.com/Ismael-Sallami/asus-tuf-a15-3d">ASUS TUF A15 · Despiece 3D e inventario Knolling</a></strong> — 3D · WebGL · Three.js. Desmontaje interactivo en 3D del ASUS TUF Gaming A15 (FA507) construido con Three.js, React 18 y TypeScript. Descomposición paramétrica de 16 subsistemas modulares desde el chasis sellado (0%), pasando por la apertura mecánica por capas explicada en vivo (1–65%), hasta una cuadrícula ortonormalizada Knolling 4 × 4 (100%) con ficha técnica bajo cada pieza y explorador 3D de placa base con 8 bloques funcionales.</li>
-<li><strong><a target="_blank" rel="noopener noreferrer" href="https://github.com/Ismael-Sallami/agent-desktop-linux-cursor">Agent Desktop for Linux (adc) · Escritorio aislado para IA</a></strong> — Python · Linux · AI Agents. Entorno de escritorio Linux aislado para agentes de IA con pantalla privada Xephyr, sesión D-Bus restringida, motor propio de accesibilidad AT-SPI (snapshot, click, type, select, wait sobre GTK 3/4, Qt, Chrome y Electron), cursor de agente visible con etiquetas de intención, transferencia segura al usuario para 2FA/captchas y grabación en MP4. Disponible como skill, plugin de Claude Code y edición Pro en Agensi.</li>
-<li><strong><a target="_blank" rel="noopener noreferrer" href="https://github.com/Ismael-Sallami/gaming-headset-3d">AETHER NOVA PRO · Telemetría acústica 3D</a></strong> — 3D · WebGL · Audio API. Inspección de ingeniería acústica en 3D de unos auriculares magnéticos planares de 90 mm. Modelado paramétrico de 7 estratos y 28 piezas, cinemática de despiece sincronizada con GSAP ScrollTrigger, propagación holográfica de frentes de onda en tiempo real, modos PBR/Wireframe/Rayos X y analizador FFT interactivo con Web Audio API.</li>
-<li><strong><a target="_blank" rel="noopener noreferrer" href="https://github.com/Ismael-Sallami/ansible-infra-lab">Laboratorio de infraestructura con Ansible</a></strong> — DevOps · Ansible. Aprovisionamiento de un laboratorio Rocky Linux: playbooks que crean usuarios y servidores web, Prometheus y Grafana midiéndolos, y un plan de JMeter que los somete a carga. Las claves no viven en el repositorio, las genera un script.</li>
-<li><strong><a target="_blank" rel="noopener noreferrer" href="https://github.com/Ismael-Sallami/algorithms-and-patterns">Algorithms and Patterns</a></strong> — Algoritmos · C++. Casi 200 implementaciones organizadas por patrón. Más de 140 son extractos de mi trabajo previo, cada uno con enlace al fichero y las líneas de las que sale; el resto están escritas para el repositorio y se verifican solas al compilar.</li>
+<li><strong><a target="_blank" rel="noopener noreferrer" href="https://github.com/Ismael-Sallami/puleva-health">Puleva Health</a></strong> — Three.js · React · Remotion. Propuesta ganadora del Hackathon UGR × Lactalis Puleva 2026. Plataforma web interactiva con renderizado 3D de monodosis en Three.js, simulación de fluidos lácteos, spot audiovisual de 67 segundos programado con Remotion y recorrido interactivo por las rutinas del consumidor.</li>
+<li><strong><a target="_blank" rel="noopener noreferrer" href="https://github.com/Ismael-Sallami/agent-desktop-linux-cursor">Agent Desktop para Linux</a></strong> — Python · Linux · AI Agents. Entorno de escritorio Linux aislado para agentes de IA con pantalla privada Xephyr, sesión D-Bus restringida, motor propio de accesibilidad AT-SPI (snapshot, click, type, select, wait sobre GTK 3/4, Qt, Chrome y Electron), cursor de agente visible con etiquetas de intención, transferencia segura al usuario para 2FA/captchas y grabación en MP4. Disponible como skill, plugin de Claude Code y edición Pro en Agensi.</li>
 <li><strong><a target="_blank" rel="noopener noreferrer" href="https://github.com/Ismael-Sallami/personal-finance-manager">Personal Finance Manager</a></strong> — Full-stack. Servicio de finanzas autoalojado: importa extractos de varios brókeres, calcula rentabilidad en aritmética decimal, agrega los informes y expone un bot de Telegram. FastAPI y PostgreSQL.</li>
-<li><strong><a target="_blank" rel="noopener noreferrer" href="https://github.com/Ismael-Sallami/metaheuristics">Metaheurísticas · optimización de cartera</a></strong> — Metaheurística. Dieciséis algoritmos de optimización sobre el mismo problema de cartera, del greedy y la búsqueda local al enfriamiento simulado, genéticos, meméticos y evolución diferencial. Cada uno se mide con repeticiones y desviación típica, no con una sola ejecución.</li>
-<li><strong><a target="_blank" rel="noopener noreferrer" href="https://github.com/Ismael-Sallami/rescue-agents">Agentes reactivos y deliberativos</a></strong> — IA · C++. Agentes que exploran un mapa que no conocen. Cuando no hay mapa sobre el que planificar actúan por reglas; cuando lo hay, planifican con Dijkstra sobre una rejilla con coste y estado compuesto, y con A* usando distancia Manhattan. La proyección del sensor al mapa global es lo que une las dos capas.</li>
-<li><strong><a target="_blank" rel="noopener noreferrer" href="https://github.com/Ismael-Sallami/irrgarten">Irrgarten</a></strong> — Java · Ruby. Juego de monstruos desarrollado en Java y Ruby como proyecto de POO.</li>
+<li><strong><a target="_blank" rel="noopener noreferrer" href="https://github.com/Ismael-Sallami/metaheuristics">Optimización de carteras</a></strong> — Metaheurística. Dieciséis algoritmos de optimización sobre el mismo problema de cartera, del greedy y la búsqueda local al enfriamiento simulado, genéticos, meméticos y evolución diferencial. Cada uno se mide con repeticiones y desviación típica, no con una sola ejecución.</li>
+<li><strong><a target="_blank" rel="noopener noreferrer" href="https://github.com/Ismael-Sallami/english-c1-suite">English C1 Suite</a></strong> — Web · Idiomas. Simulador de examen de inglés C1 para Trinity ISE Digital y Aptis ESOL, en el navegador y sin registro. Proyecto independiente, no oficial.</li>
 </ul>
 <h3 dir="auto" id="everything-else">Everything else</h3>
 <ul dir="auto">
+<li><strong><a target="_blank" rel="noopener noreferrer" href="https://github.com/Ismael-Sallami/agentop">agentop · Monitor de agentes de IA</a></strong> — Rust · TUI · AI Agents</li>
+<li><strong><a target="_blank" rel="noopener noreferrer" href="https://github.com/Ismael-Sallami/asus-tuf-a15-3d">ASUS TUF A15 · Despiece 3D e inventario Knolling</a></strong> — 3D · WebGL · Three.js</li>
+<li><strong><a target="_blank" rel="noopener noreferrer" href="https://github.com/Ismael-Sallami/ansible-infra-lab">Laboratorio de infraestructura con Ansible</a></strong> — DevOps · Ansible</li>
+<li><strong><a target="_blank" rel="noopener noreferrer" href="https://github.com/Ismael-Sallami/opencost-gpu-sampling-study">Muestreo de GPU en OpenCost · Estudio</a></strong> — GPU · Python · Investigación</li>
+<li><strong><a target="_blank" rel="noopener noreferrer" href="https://github.com/Ismael-Sallami/interview-studio">Interview Studio · Entrevistas técnicas en local</a></strong> — Python · TypeScript · IA</li>
 <li><strong><a target="_blank" rel="noopener noreferrer" href="https://github.com/Ismael-Sallami/pod-vanguard">PodVanguard · Centro de mando de contenedores y pods</a></strong> — Linux · Contenedores · Web</li>
 <li><strong><a target="_blank" rel="noopener noreferrer" href="https://github.com/Ismael-Sallami/git-vanguard">GitVanguard · Controlador Git TUI en Rust</a></strong> — Rust · Git · TUI</li>
-<li><strong><a target="_blank" rel="noopener noreferrer" href="https://github.com/Ismael-Sallami/puleva-health">Puleva Health · Salud líquida en 3D</a></strong> — Three.js · React · Remotion</li>
+<li><strong><a target="_blank" rel="noopener noreferrer" href="https://github.com/Ismael-Sallami/gaming-headset-3d">AETHER NOVA PRO · Telemetría acústica 3D</a></strong> — 3D · WebGL · Audio API</li>
 <li><strong><a target="_blank" rel="noopener noreferrer" href="https://github.com/Ismael-Sallami/murmur">Murmur · Transcripción y notas Cornell con MCP</a></strong> — Python · Whisper · MCP</li>
 <li><strong><a target="_blank" rel="noopener noreferrer" href="https://github.com/Ismael-Sallami/diffchecker">Diffchecker · Comparador y fusión en navegador</a></strong> — JavaScript · Algoritmos</li>
 <li><strong><a target="_blank" rel="noopener noreferrer" href="https://github.com/Ismael-Sallami/gittomd">gittomd · Repositorio a Markdown para contexto LLM</a></strong> — CLI · Markdown · LLM</li>
+<li><strong><a target="_blank" rel="noopener noreferrer" href="https://github.com/Ismael-Sallami/algorithms-and-patterns">Algorithms and Patterns</a></strong> — Algoritmos · C++</li>
 <li><strong><a target="_blank" rel="noopener noreferrer" href="https://github.com/Ismael-Sallami/concurrency-mpi">Concurrencia y sistemas distribuidos</a></strong> — C++ · MPI</li>
 <li><strong><a target="_blank" rel="noopener noreferrer" href="https://github.com/Ismael-Sallami/parchis-ai">Parchís · IA con adversario</a></strong> — IA · C++</li>
 <li><strong><a target="_blank" rel="noopener noreferrer" href="https://github.com/Ismael-Sallami/oracle-dbms-project">Sistema de información sobre Oracle</a></strong> — Oracle · SQL</li>
@@ -110,6 +112,8 @@ npm run gen:readme           <span class="pl-c"><span class="pl-c">#</span> rewr
 <li><strong><a target="_blank" rel="noopener noreferrer" href="https://github.com/Ismael-Sallami/md2html">md2html · Test Generator</a></strong> — Tooling</li>
 <li><strong><a target="_blank" rel="noopener noreferrer" href="https://github.com/Ismael-Sallami/media-manager">Media Manager</a></strong> — App</li>
 <li><strong><a target="_blank" rel="noopener noreferrer" href="https://github.com/Ismael-Sallami/image-adt">TDA · Tratamiento de Imagen</a></strong> — C++</li>
+<li><strong><a target="_blank" rel="noopener noreferrer" href="https://github.com/Ismael-Sallami/rescue-agents">Agentes reactivos y deliberativos</a></strong> — IA · C++</li>
+<li><strong><a target="_blank" rel="noopener noreferrer" href="https://github.com/Ismael-Sallami/irrgarten">Irrgarten</a></strong> — Java · Ruby</li>
 <li><strong><a target="_blank" rel="noopener noreferrer" href="https://github.com/Ismael-Sallami/Arch_Configuration">Arch Linux · Dotfiles</a></strong> — Linux</li>
 <li><strong><a target="_blank" rel="noopener noreferrer" href="https://github.com/Ismael-Sallami/algorithm-design-techniques">Técnicas de diseño de algoritmos</a></strong> — C++ · Algoritmia</li>
 <li><strong><a target="_blank" rel="noopener noreferrer" href="https://github.com/Ismael-Sallami/airline-routes-adt">Air Lines Project</a></strong> — C++</li>
@@ -120,6 +124,8 @@ npm run gen:readme           <span class="pl-c"><span class="pl-c">#</span> rewr
 <li><strong><a target="_blank" rel="noopener noreferrer" href="https://github.com/Ismael-Sallami/software-engineering-practices">Especificación de un sistema de gestión turística</a></strong> — Ingeniería del software</li>
 <li><strong><a target="_blank" rel="noopener noreferrer" href="https://github.com/Ismael-Sallami/neetcode-submissions">NeetCode · problemas resueltos</a></strong> — Algoritmos · C++</li>
 <li><strong><a target="_blank" rel="noopener noreferrer" href="https://github.com/Ismael-Sallami/early-courses">Cursos de 2024</a></strong> — Formación</li>
+<li><strong><a target="_blank" rel="noopener noreferrer" href="https://github.com/Ismael-Sallami/german-suite">German Suite</a></strong> — Web · Idiomas</li>
+<li><strong><a target="_blank" rel="noopener noreferrer" href="https://github.com/Ismael-Sallami/french-suite">French Suite</a></strong> — Web · Idiomas</li>
 </ul>
 <h2 dir="auto" id="contributions-to-open-source">Contributions to open source</h2>
 <p dir="auto">Other people's projects, kept apart from my own. The bar is a merged pull<br>
@@ -140,8 +146,8 @@ filtered to my commits. The numbers come from the API, refreshed weekly.</p>
 <td><a target="_blank" rel="noopener noreferrer" href="https://github.com/openMF/mifos-gazelle/pulls?q=is%3Apr+author%3AIsmael-Sallami">mifos-gazelle</a></td>
 <td>openMF</td>
 <td>Shell</td>
-<td align="right">21</td>
-<td align="right">46</td>
+<td align="right">22</td>
+<td align="right">51</td>
 </tr>
 <tr>
 <td><a target="_blank" rel="noopener noreferrer" href="https://github.com/openMF/mifos-x-reporting-plugin-birt/pulls?q=is%3Apr+author%3AIsmael-Sallami">mifos-x-reporting-plugin-birt</a></td>
@@ -156,13 +162,6 @@ filtered to my commits. The numbers come from the API, refreshed weekly.</p>
 <td>Java</td>
 <td align="right">2</td>
 <td align="right">2</td>
-</tr>
-<tr>
-<td><a target="_blank" rel="noopener noreferrer" href="https://github.com/cBioPortal/cbioportal-frontend/pulls?q=is%3Apr+author%3AIsmael-Sallami">cbioportal-frontend</a></td>
-<td>cBioPortal</td>
-<td>TypeScript</td>
-<td align="right">1</td>
-<td align="right">1</td>
 </tr>
 </tbody>
 </table></markdown-accessiblity-table>
